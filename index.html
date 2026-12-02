@@ -155,11 +155,12 @@
       <div class="inner">
         <span class="pill real"><span class="dot"></span>Mode réel seulement</span>
         <span class="pill"><span class="dot"></span>Boîte de simulation : 1 000 $ fictifs — séparée du réel</span>
+        <a href="#simulation" class="pill sim" style="text-decoration:none"><span class="dot"></span>Voir la simulation (1 000 $ fictifs)</a>
         <span class="pill"><span class="dot"></span>Connexion NDAX : parcours client — lecture seule d'abord</span>
         <span class="pill off"><span class="dot"></span>Exécution d'ordres : inactive</span>
         <span class="pill"><span class="dot"></span>Superviseur : OMEGA AI</span>
         <span class="pill" id="serverPill"><span class="dot"></span>Serveur Cloudflare : vérification en cours…</span>
-        <span class="muted">Exemple client : instantané à saisir par le client — aucune connexion technique active</span>
+        <span class="muted">Exemple Steve : instantané saisi le 2 déc. 2026 — aucune connexion technique active</span>
       </div>
     </div>
 
@@ -168,14 +169,14 @@
         <h1>MarketPulse</h1>
         <p class="lede">L'auto-investissement de l'écosystème, piloté par <strong>OMEGA AI</strong> : elle surveille les marchés, propose les achats selon les règles de chaque client, et — une fois l'exécution branchée — les ordres partiraient chez le courtier : <strong>NDAX</strong> pour la crypto au Canada, un courtier actions pour la Bourse. <strong>La connexion MarketPulse + NDAX est préparée ici comme un parcours générique</strong> : chaque futur client de MarketPulse relie <strong>son propre compte NDAX</strong>, avec ses propres chiffres, en lecture seule d'abord.</p>
         <div class="honest" role="note">
-          <strong>MarketPulse + NDAX — parcours de connexion pour les futurs clients, pas une connexion technique active.</strong> Aucun compte n'est techniquement branché à cette page : pas de flux en direct, pas d'envoi d'ordres. Seule exception, clairement séparée et étiquetée : la boîte de simulation ci-dessous, qui fonctionne avec un capital fictif de 1 000 $ pour démontrer le mode multi auto transactions — elle ne touche à aucun argent réel et ses profits simulés ne se mélangent jamais aux chiffres réels de cette page. Le parcours ci-dessous est le même pour chaque futur client.
+          <strong>MarketPulse + NDAX — parcours de connexion pour les futurs clients, pas une connexion technique active.</strong> Aucun compte n'est techniquement branché à cette page : pas de flux en direct, pas d'envoi d'ordres. Seule exception, clairement séparée et étiquetée : la boîte de simulation ci-dessous, qui fonctionne avec un capital fictif de 1 000 $ pour démontrer le mode multi auto transactions — elle ne touche à aucun argent réel et ses profits simulés ne se mélangent jamais aux chiffres réels de cette page. Le parcours ci-dessous est le même pour Steve et pour chaque futur client.
           <ul>
             <li><strong>Chaque client relie son propre compte NDAX</strong> — ouvert et vérifié en son nom, directement chez NDAX. Ses chiffres sont les siens : solde, avoirs et historique affichés comme un instantané daté, revérifié dans son portail NDAX, jamais comme un flux en direct.</li>
             <li><strong>Lecture seule d'abord :</strong> la première étape ne fait que constater le solde et les avoirs. Aucun ordre n'est prétendu envoyé, et aucun ne peut partir d'ici.</li>
             <li><strong>Périmètre de la connexion : ordres autorisés, retraits interdits.</strong> Même le jour où l'exécution sera branchée, la connexion ne doit jamais pouvoir retirer des fonds d'un compte NDAX.</li>
             <li><strong>Aucune clé API n'est demandée ni affichée dans cette page</strong> — pas plus que le mot de passe ou le code 2FA d'un client. Les identifiants restent chez NDAX ; une clé, si elle existe un jour, vivra côté serveur sécurisé, jamais ici.</li>
-            <li><strong>Instantané du compte du client.</strong> Solde et avoirs : à saisir par le client. C'est un exemple générique, pas un compte réel.</li>
-            <li>Stratégie notée pour l'exemple du client : profil <strong>Risqué</strong>, objectif de profit <strong>+20&nbsp;%</strong> — une cible, jamais un rendement garanti. Chaque client fixera les siens : actifs visés, montant maximal et perte maximale restent à confirmer avant toute activation.</li>
+            <li><strong>Exemple affiché sur cette page : le compte de Steve, en instantané.</strong> Solde saisi le 2 déc. 2026 : 0,66&nbsp;$ CA, puis 0,67&nbsp;$ CA une minute plus tard — juste la fluctuation du prix du BTC, le montant de BTC n'a pas changé ; avoirs : 0,00000777 BTC seulement, CAD et USD à 0. C'est un exemple daté, pas le compte «&nbsp;des clients&nbsp;».</li>
+            <li>Stratégie notée pour l'exemple de Steve : profil <strong>Risqué</strong>, objectif de profit <strong>+20&nbsp;%</strong> — une cible, jamais un rendement garanti. Chaque client fixera les siens : actifs visés, montant maximal et perte maximale restent à confirmer avant toute activation.</li>
           </ul>
         </div>
       </header>
@@ -192,17 +193,17 @@
 
       <section aria-label="État réel du compte et de la stratégie">
         <div class="kpis">
-          <div class="kpi"><div class="label">Connexion client</div><div class="value">Lecture seule</div><div class="note">D'abord — pour chaque futur client</div></div>
+          <div class="kpi"><div class="label">Connexion client</div><div class="value">Lecture seule</div><div class="note">D'abord — pour Steve comme pour chaque futur client</div></div>
           <div class="kpi"><div class="label">Ordres réels envoyés</div><div class="value">0</div><div class="note">Aucun ordre n'a quitté MarketPulse</div></div>
-          <div class="kpi"><div class="label">Profil (exemple client)</div><div class="value">Risqué</div><div class="note">Choix du client, à confirmer</div></div>
-          <div class="kpi"><div class="label">Objectif (exemple client)</div><div class="value">+20&nbsp;%</div><div class="note">Cible déclarée — non garantie</div></div>
-          <div class="kpi"><div class="label">Solde du client</div><div class="value">À saisir par le client</div><div class="note">Instantané du compte du client — pas un flux en direct</div></div>
+          <div class="kpi"><div class="label">Profil (exemple Steve)</div><div class="value">Risqué</div><div class="note">Son choix, confirmé le 2 déc. 2026</div></div>
+          <div class="kpi"><div class="label">Objectif (exemple Steve)</div><div class="value">+20&nbsp;%</div><div class="note">Cible déclarée — non garantie</div></div>
+          <div class="kpi"><div class="label">Exemple — solde Steve</div><div class="value">0,67&nbsp;$ CA</div><div class="note">Instantané du 2 déc. 2026 — pas un flux en direct</div></div>
         </div>
       </section>
 
       <section aria-label="Parcours de connexion NDAX pour chaque client MarketPulse">
         <h2>Relier son compte NDAX à MarketPulse — le parcours client</h2>
-        <p class="muted" style="max-width:70ch">Le même parcours pour chaque futur client de MarketPulse. Chacun relie <strong>son propre compte NDAX</strong> et voit <strong>ses propres chiffres</strong> — jamais ceux d'un autre client.</p>
+        <p class="muted" style="max-width:70ch">Le même parcours pour Steve et pour chaque futur client de MarketPulse. Chacun relie <strong>son propre compte NDAX</strong> et voit <strong>ses propres chiffres</strong> — jamais ceux d'un autre client.</p>
         <div class="grid cols2" style="margin-top:12px">
           <div class="card">
             <div class="flow">
@@ -228,30 +229,30 @@
         </div>
       </section>
 
-      <section aria-label="Exemple : instantané du compte du client">
+      <section aria-label="Exemple : instantané du compte de Steve, saisi le 2 décembre 2026">
         <div class="card">
           <div class="head" style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
             <div>
-              <h2>Instantané du compte du client</h2>
-              <p class="sub" style="margin-bottom:0">Chiffres à saisir par le client dans son compte NDAX, comme exemple du parcours client. Ce n'est pas un flux en direct : le solde bouge avec le prix du BTC et se revérifie dans NDAX. Un futur client verrait ici ses propres chiffres, saisis à sa propre date.</p>
+              <h2>Exemple — instantané du compte de Steve (SteveFame)</h2>
+              <p class="sub" style="margin-bottom:0">Chiffres réels constatés dans le compte NDAX de Steve le 2 décembre 2026, pendant qu'il était connecté lui-même à NDAX, puis saisis ici comme exemple du parcours client. Aucun ordre, dépôt ou retrait n'a été fait pendant la constatation. Ce n'est pas un flux en direct : le solde bouge avec le prix du BTC et se revérifie dans NDAX. Un futur client verrait ici ses propres chiffres, saisis à sa propre date.</p>
             </div>
             <span class="pill"><span class="dot"></span>Instantané saisi le 2 déc. 2026 — aucune connexion technique active</span>
           </div>
           <div class="kpis" style="margin-top:16px">
-            <div class="kpi"><div class="label">Solde total</div><div class="value">À saisir par le client</div><div class="note">Instantané du compte du client</div></div>
-            <div class="kpi"><div class="label">Bitcoin détenu</div><div class="value">À saisir par le client</div><div class="note">Part du portefeuille à saisir par le client</div></div>
+            <div class="kpi"><div class="label">Solde total</div><div class="value">0,67&nbsp;$ CA</div><div class="note">0,66&nbsp;$ CA une minute avant</div></div>
+            <div class="kpi"><div class="label">Bitcoin détenu</div><div class="value">0,00000777 BTC</div><div class="note">100&nbsp;% du portefeuille</div></div>
             <div class="kpi"><div class="label">CAD / USD</div><div class="value">0&nbsp;$ / 0&nbsp;$</div><div class="note">Tous les autres actifs à 0</div></div>
-            <div class="kpi"><div class="label">Âge du portefeuille</div><div class="value">À saisir par le client</div><div class="note">À saisir par le client</div></div>
-            <div class="kpi"><div class="label">Total investi</div><div class="value">À saisir par le client</div><div class="note">Retiré : à saisir par le client</div></div>
-            <div class="kpi"><div class="label">Profit total</div><div class="value" style="color:var(--down)">À saisir par le client</div><div class="note">Croissance : à saisir par le client</div></div>
+            <div class="kpi"><div class="label">Âge du portefeuille</div><div class="value">10 mois 26 jours</div><div class="note">Au 2 déc. 2026</div></div>
+            <div class="kpi"><div class="label">Total investi</div><div class="value">92,62&nbsp;$ CA</div><div class="note">Retiré : 76,57&nbsp;$ CA</div></div>
+            <div class="kpi"><div class="label">Profit total</div><div class="value" style="color:var(--down)">−15,38&nbsp;$ CA</div><div class="note">Croissance : −16,60&nbsp;%</div></div>
           </div>
-          <p class="small muted" style="margin-top:12px">Exemple seulement : ces chiffres sont à saisir par le client. Ils illustrent ce qu'un client verrait pour son propre compte — avec le périmètre fixé : ordres autorisés, retraits interdits. L'exécution automatique reste inactive — pas d'accès API branché, pas de clé API recueillie, et un solde trop faible ne permet pas un investissement réel viable.</p>
+          <p class="small muted" style="margin-top:12px">Exemple seulement : ces chiffres sont ceux de Steve, à cette date. Ils illustrent ce qu'un client verrait pour son propre compte — avec le périmètre qu'il a fixé : ordres autorisés, retraits interdits. L'exécution automatique reste inactive — pas d'accès API branché, pas de clé API recueillie, et un solde de 0,67&nbsp;$ CA ne permet pas un investissement réel viable.</p>
         </div>
       </section>
 
       <section aria-label="Cours en direct via le serveur Cloudflare">
         <h2>Cours en direct — serveur Cloudflare</h2>
-        <p class="muted" style="max-width:70ch">Les cours ci-dessous sont lus en direct sur le nouveau serveur Cloudflare de Fame (<span class="mono">fame-server</span>), qui a remplacé l'ancienne passerelle : indices, devises, or, BTC et ETH, rafraîchis toutes les 60 secondes. <span id="quotesMeta">Chargement des cours…</span></p>
+        <p class="muted" style="max-width:70ch">Les cours ci-dessous sont lus en direct sur le nouveau serveur Cloudflare de Fame (<span class="mono">fame-server</span>), qui a remplacé l'ancien serveur : indices, devises, or, BTC et ETH, rafraîchis toutes les 60 secondes. <span id="quotesMeta">Chargement des cours…</span></p>
         <div class="quotes" id="quotes"></div>
         <p class="empty" id="quotesEmpty">Connexion au serveur Cloudflare en cours…</p>
       </section>
@@ -273,15 +274,15 @@
         <div class="grid cols2">
           <div class="card">
             <h2>Paramètres réels — en attente d'activation</h2>
-            <p class="sub">Les paramètres de l'exemple du client, tels qu'ils sont connus aujourd'hui — chaque futur client aura les siens. Rien ici ne déclenche d'ordre : l'activation exige une connexion courtier réelle et les confirmations manquantes ci-dessous.</p>
+            <p class="sub">Les paramètres de l'exemple de Steve, tels qu'ils sont connus aujourd'hui — chaque futur client aura les siens. Rien ici ne déclenche d'ordre : l'activation exige une connexion courtier réelle et les confirmations manquantes ci-dessous.</p>
 
             <ul class="params">
-              <li><span class="k">Profil de risque (exemple client)</span><span class="v">Risqué — confirmé</span></li>
-              <li><span class="k">Objectif de profit (exemple client)</span><span class="v">+20&nbsp;% — cible non garantie</span></li>
-              <li><span class="k">Compte NDAX (client)</span><span class="v">À saisir par le client</span></li>
-              <li><span class="k">Solde NDAX (client)</span><span class="v">À saisir par le client</span></li>
-              <li><span class="k">Montant initial</span><span class="v">Clarifié : c'était le solde du compte du client</span></li>
-              <li><span class="k">Avoirs actuels</span><span class="v">À saisir par le client</span></li>
+              <li><span class="k">Profil de risque (exemple Steve)</span><span class="v">Risqué — confirmé</span></li>
+              <li><span class="k">Objectif de profit (exemple Steve)</span><span class="v">+20&nbsp;% — cible non garantie</span></li>
+              <li><span class="k">Compte NDAX (exemple Steve)</span><span class="v">SteveFame — instantané saisi le 2 déc. 2026</span></li>
+              <li><span class="k">Solde NDAX (exemple Steve)</span><span class="v">0,67&nbsp;$ CA — instantané du 2 déc. 2026</span></li>
+              <li><span class="k">Montant de 0,65&nbsp;$</span><span class="v">Clarifié : c'était le solde</span></li>
+              <li><span class="k">Avoirs actuels</span><span class="v">0,00000777 BTC seulement</span></li>
               <li><span class="k">Actifs visés</span><span class="v missing">Non confirmés</span></li>
               <li><span class="k">Montant maximal à investir</span><span class="v missing">Non confirmé</span></li>
               <li><span class="k">Perte maximale acceptée</span><span class="v missing">Non confirmée</span></li>
@@ -301,10 +302,10 @@
                 <strong>Interrupteur d'urgence (kill switch)</strong>
                 <div class="small muted">Armé en permanence tant qu'aucune connexion réelle n'est active. Un seul geste arrêtera tout envoi le jour où l'exécution existera. À ne pas confondre : le seul kill switch fonctionnel dans cette page est celui de la boîte de simulation — il ne protège que la simulation (argent fictif), pas un compte réel.</div>
               </div>
-              <span class="pill on"><span class="dot"></span>Armé</span>
+              <span class="pill on"><span class="dot"></span>Armé (simulation seulement)</span>
             </div>
 
-            <div class="msg err show" role="note" style="margin-top:14px">Aucune action d'investissement n'est disponible ici : aucune connexion technique active, solde de l'exemple trop faible, montant maximal et perte maximale non confirmés, et aucun accès API d'exécution branché. Pour avancer en réel, complète la liste « Connexions aux courtiers » ci-dessous.</div>
+            <div class="msg err show" role="note" style="margin-top:14px">Aucune action d'investissement n'est disponible ici : aucune connexion technique active, solde de l'exemple (0,67&nbsp;$ CA) trop faible, montant maximal et perte maximale non confirmés, et aucun accès API d'exécution branché. Pour avancer en réel, complète la liste « Connexions aux courtiers » ci-dessous.</div>
           </div>
 
           <div class="card">
@@ -314,7 +315,7 @@
               <svg id="donut" width="168" height="168" viewBox="0 0 168 168" role="img" aria-label="Graphique en anneau de la répartition cible du profil Risqué"></svg>
               <ul class="legend" id="allocLegend"></ul>
             </div>
-            <p class="small muted" style="margin-top:12px">Plafond de sécurité prévu pour le moteur réel : aucun actif ne dépasse 35&nbsp;% du portefeuille, et un ordre ne peut pas excéder le montant maximal que tu fixeras. Cette cible n'est pas active tant que l'exécution est inactive. À titre de comparaison, l'exemple du client : son portefeuille NDAX était à 100&nbsp;% BTC.</p>
+            <p class="small muted" style="margin-top:12px">Plafond de sécurité prévu pour le moteur réel : aucun actif ne dépasse 35&nbsp;% du portefeuille, et un ordre ne peut pas excéder le montant maximal que tu fixeras. Cette cible n'est pas active tant que l'exécution est inactive. À titre de comparaison, l'exemple de Steve : son portefeuille NDAX au 2 déc. 2026 était à 100&nbsp;% BTC (0,00000777 BTC).</p>
           </div>
         </div>
       </section>
@@ -323,7 +324,7 @@
         <div class="card">
           <h2>Ordres réels</h2>
           <p class="sub">Les ordres réellement envoyés à un courtier apparaîtraient ici, avec l'heure, le cours d'exécution et la réponse du courtier.</p>
-          <p class="empty">Aucun ordre réel envoyé.<br />Aucune connexion technique active et exécution inactive — rien n'a été exécuté, pour tout futur client.</p>
+          <p class="empty">Aucun ordre réel envoyé.<br />Aucune connexion technique active et exécution inactive — rien n'a été exécuté, pour Steve comme pour tout futur client.</p>
         </div>
       </section>
 
@@ -341,7 +342,7 @@
           <div class="card">
             <h3>Journal — activité réelle</h3>
             <p class="sub">Chaque exécution, refus ou blocage réel d'OMEGA AI serait consigné ici, horodaté.</p>
-            <p class="empty">Un événement réel à consigner : instantané du compte du client, à saisir par le client.<br />Aucun ordre envoyé, aucune exécution.</p>
+            <p class="empty">Un événement réel à consigner : instantané du compte de Steve (SteveFame) saisi le 2 déc. 2026, solde 0,66&nbsp;$ puis 0,67&nbsp;$ CA, 0,00000777 BTC.<br />Aucun ordre envoyé, aucune exécution.</p>
           </div>
         </div>
       </section>
@@ -351,17 +352,17 @@
         <div class="grid cols2" style="margin-top:12px">
           <div class="card broker">
             <div class="head">
-              <div><h3>NDAX — crypto (Canada)</h3><p class="muted small" style="margin:0">Plateforme canadienne d'échange crypto, paires en CAD. C'est la route prévue pour BTC et ETH — chaque client MarketPulse y relie son propre compte, selon le parcours client ci-dessus. L'état ci-dessous suit l'exemple du client.</p></div>
+              <div><h3>NDAX — crypto (Canada)</h3><p class="muted small" style="margin:0">Plateforme canadienne d'échange crypto, paires en CAD. C'est la route prévue pour BTC et ETH — chaque client MarketPulse y relie son propre compte, selon le parcours client ci-dessus. L'état ci-dessous suit l'exemple de Steve.</p></div>
               <span class="pill"><span class="dot"></span>Parcours client — lecture seule d'abord</span>
             </div>
             <ul class="checklist">
               <li class="done"><span class="box"></span><span>Parcours générique défini : chaque futur client relie son propre compte NDAX, avec ses propres chiffres, en lecture seule d'abord</span></li>
-              <li class="done"><span class="box"></span><span>Exemple client : compte NDAX ouvert ; solde à saisir par le client</span></li>
+              <li class="done"><span class="box"></span><span>Exemple Steve : compte NDAX ouvert (SteveFame) ; solde constaté le 2 déc. 2026 pendant qu'il était connecté lui-même, puis saisi ici en instantané</span></li>
               <li class="done"><span class="box"></span><span>Stratégie de l'exemple, donnée le 2 déc. 2026 : profil Risqué, objectif de profit +20&nbsp;% (une cible, jamais un rendement garanti) — chaque client fixera la sienne</span></li>
-              <li class="done"><span class="box"></span><span>Montant clarifié : c'était le solde du compte du client</span></li>
-              <li class="done"><span class="box"></span><span>Exemple client — solde et avoirs à saisir par le client</span></li>
+              <li class="done"><span class="box"></span><span>Montant de 0,65&nbsp;$ clarifié : c'était le solde du compte de Steve</span></li>
+              <li class="done"><span class="box"></span><span>Exemple Steve — solde saisi le 2 déc. 2026 : 0,66&nbsp;$ CA, puis 0,67&nbsp;$ CA — avoirs : 0,00000777 BTC seulement, CAD et USD à 0</span></li>
               <li class="done"><span class="box"></span><span>Périmètre de la connexion, pour tous les clients : ordres autorisés, retraits interdits — aucun droit de retrait ne doit être accordé à la connexion</span></li>
-              <li><span class="box"></span><span>Alimenter son compte (chaque client, chez NDAX) : dans l'exemple du client, avec un solde trop faible, les frais absorberaient la totalité et aucun investissement réel ne peut fonctionner</span></li>
+              <li><span class="box"></span><span>Alimenter son compte (chaque client, chez NDAX) : dans l'exemple de Steve, avec 0,67&nbsp;$ CA seulement, les frais absorberaient la totalité et aucun investissement réel ne peut fonctionner</span></li>
               <li><span class="box"></span><span>Confirmer les actifs visés (BTC, ETH, actions — lesquels, exactement)</span></li>
               <li><span class="box"></span><span>Confirmer le montant maximal à investir</span></li>
               <li><span class="box"></span><span>Confirmer la perte maximale acceptée, en $</span></li>
@@ -369,7 +370,7 @@
               <li><span class="box"></span><span>Tester en petit montant réel, kill switch à portée de main, avant d'activer l'automatique</span></li>
             </ul>
             <button class="btn" type="button" id="connectBtn" disabled style="margin-top:14px">Connexion technique inactive — exécution d'ordres indisponible</button>
-            <div class="msg err show" role="note">Aucune connexion technique active : seul l'instantané du client, à saisir par le client, est affiché en exemple. Exécution bloquée pour tous les clients : montant maximal et perte maximale non confirmés, et aucun accès API officiel depuis cette page. Complète la liste ci-dessus pour débloquer la suite — hors de cette page.</div>
+            <div class="msg err show" role="note">Aucune connexion technique active : seul l'instantané de Steve, saisi le 2 déc. 2026, est affiché en exemple. Exécution bloquée pour tous les clients : montant maximal et perte maximale non confirmés, et aucun accès API officiel depuis cette page. Complète la liste ci-dessus pour débloquer la suite — hors de cette page.</div>
           </div>
           <div class="card broker">
             <div class="head">
@@ -392,7 +393,7 @@
           <div class="grid cols3" style="margin-top:8px">
             <div><h3>Plafonds écrits noir sur blanc</h3><p class="muted small">Montant maximal, plafond par ordre et plafond par actif (35&nbsp;%) fixés par toi avant l'activation — OMEGA AI ne peut pas les dépasser.</p></div>
             <div><h3>Kill switch permanent</h3><p class="muted small">Un seul geste arrête tout envoi. Il reste armé par défaut et ne se désarme que pour une session d'exécution confirmée.</p></div>
-            <div><h3>Ordres oui, retraits non</h3><p class="muted small">Le périmètre fixé pour la connexion MarketPulse ↔ NDAX, pour chaque futur client : les ordres sont autorisés, les retraits sont interdits. Aucun droit de retrait ne doit être accordé à la connexion, quelle que soit la route d'exécution choisie.</p></div>
+            <div><h3>Ordres oui, retraits non</h3><p class="muted small">Le périmètre fixé pour la connexion MarketPulse ↔ NDAX, pour Steve comme pour chaque futur client : les ordres sont autorisés, les retraits sont interdits. Aucun droit de retrait ne doit être accordé à la connexion, quelle que soit la route d'exécution choisie.</p></div>
             <div><h3>Journal vérifiable</h3><p class="muted small">Chaque ordre réel devra laisser une trace : heure, cours, courtier, réponse du courtier. Un trade sans trace est un trade refusé.</p></div>
           </div>
           <p class="small muted" style="margin-top:10px">Investir comporte un risque de perte, y compris en automatique. Ni OMEGA AI ni MarketPulse ne garantissent un rendement — l'objectif de +20&nbsp;% est ta cible, pas une promesse. Cette page n'est pas un conseil financier.</p>
@@ -407,14 +408,14 @@
             <li><span class="k">Aucune donnée personnelle envoyée</span><span class="v">La page lit les cours publics du serveur Cloudflare de Fame (fame-server) ; elle n'y envoie aucune information te concernant — ni saisie, ni simulation, ni identifiant.</span></li>
             <li><span class="k">Aucun identifiant recueilli</span><span class="v">Aucune clé API, aucun mot de passe, aucun code 2FA n'est demandé, saisi ou conservé ici — les identifiants restent chez NDAX.</span></li>
             <li><span class="k">Simulation confinée à l'onglet</span><span class="v">La boîte de simulation vit en mémoire, le temps de la session seulement : aucun stockage persistant, et elle repart de 1 000&nbsp;$ fictifs à chaque réinitialisation ou fermeture de l'onglet.</span></li>
-            <li><span class="k">Chiffres de compte = instantanés datés</span><span class="v">Les chiffres des comptes affichés sont des instantanés saisis manuellement, avec leur date (exemple client) — aucune lecture automatique d'un compte. Seuls les cours publics sont lus en direct, sur le serveur Cloudflare.</span></li>
+            <li><span class="k">Chiffres de compte = instantanés datés</span><span class="v">Les chiffres des comptes affichés sont des instantanés saisis manuellement, avec leur date (exemple Steve : 2 déc. 2026) — aucune lecture automatique d'un compte. Seuls les cours publics sont lus en direct, sur le serveur Cloudflare.</span></li>
             <li><span class="k">Chaque client voit ses propres chiffres</span><span class="v">Le parcours client est conçu pour que chacun relie son propre compte NDAX et ne voie que ses données — jamais celles d'un autre client.</span></li>
             <li><span class="k">Aucun pistage</span><span class="v">Aucun outil d'analyse, aucune publicité, aucun traceur tiers dans cette page.</span></li>
           </ul>
         </div>
       </section>
 
-      <section aria-label="Simulation — mode multi auto transactions, argent fictif">
+      <section id="simulation" aria-label="Simulation — mode multi auto transactions, argent fictif">
         <div class="card sim-card">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
             <div>
@@ -424,7 +425,7 @@
             <span class="pill sim"><span class="dot"></span>SIMULATION — ARGENT FICTIF</span>
           </div>
 
-          <div class="sim-warn" role="note"><strong>Argent fictif, profits simulés — jamais des gains réels.</strong> Les 1 000&nbsp;$ de départ n'existent pas, aucun ordre ne part chez un courtier et rien ici ne touche au solde réel (exemple client : solde à saisir chez NDAX). Les prix simulés partent des prix de référence de l'instantané du 2 déc. 2026 puis évoluent de façon aléatoire dans cette page : ce n'est pas un flux de marché réel, et les devises (CA / US) sont traitées au pair pour la démo. Cette boîte montre le fonctionnement du mode multi auto transactions — elle ne prouve aucun rendement futur.</div>
+          <div class="sim-warn" role="note"><strong>Argent fictif, profits simulés — jamais des gains réels.</strong> Les 1 000&nbsp;$ de départ n'existent pas, aucun ordre ne part chez un courtier et rien ici ne touche au solde réel (exemple Steve : 0,67&nbsp;$ CA chez NDAX). Les prix simulés partent des prix de référence de l'instantané du 2 déc. 2026 puis évoluent de façon aléatoire dans cette page : ce n'est pas un flux de marché réel, et les devises (CA / US) sont traitées au pair pour la démo. Cette boîte montre le fonctionnement du mode multi auto transactions — elle ne prouve aucun rendement futur.</div>
 
           <div class="kpis">
             <div class="kpi"><div class="label">Capital fictif de départ</div><div class="value">1 000,00&nbsp;$</div><div class="note">Argent fictif — simulation seulement</div></div>
@@ -457,7 +458,7 @@
 
       <footer>
         <p><strong>Sources de l'instantané de cours</strong> (recueilli le 2 décembre 2026, ~03 h 28 HNE — référence historique, pas un flux en direct) — Actions, clôture du 1<sup>er</sup> déc. 2026 : Finnhub / MarketBeat / StockAnalysis (AAPL 351,19 $ US, −0,79&nbsp;% · NVDA 156,67 $ US, +2,70&nbsp;% · MSFT 475,46 $ US, −2,41&nbsp;% · SHOP.TO 201,29 $ CA, +2,69&nbsp;%). Crypto, taux de référence du 2 déc. : BriefDash / Kraken pour BTC (85 328 $ CA), Hotcoin pour ETH (2 388,30 $ CA, −1,57&nbsp;% sur 24 h). Les prix varient d'une plateforme à l'autre et cet instantané ne se rafraîchit pas tout seul : une nouvelle version de la page est nécessaire pour des cours plus récents.</p>
-        <p>MarketPulse fait partie de l'écosystème supervisé par OMEGA AI, aux côtés de Relay, Business Ultimum, Bunkers OS et WB1. État actuel : mode réel seulement, parcours de connexion NDAX générique préparé pour les futurs clients (chacun relie son propre compte, en lecture seule d'abord, ordres autorisés / retraits interdits, aucune clé API demandée ni affichée), instantané du compte du client, à saisir par le client — aucune connexion technique active, exécution d'ordres inactive, aucun ordre réel envoyé, aucun service financier réel n'est offert ici. La boîte de simulation fonctionne en argent fictif (1 000&nbsp;$), étiquetée « simulation » partout, et ne se mélange jamais aux chiffres réels ci-dessus.</p>
+        <p>MarketPulse fait partie de l'écosystème supervisé par OMEGA AI, aux côtés de Relay, Business Ultimum, Bunkers OS et WB1. État actuel : mode réel seulement, parcours de connexion NDAX générique préparé pour les futurs clients (chacun relie son propre compte, en lecture seule d'abord, ordres autorisés / retraits interdits, aucune clé API demandée ni affichée), exemple de Steve affiché en instantané saisi le 2 déc. 2026 (solde 0,67&nbsp;$ CA, 0,00000777 BTC) — aucune connexion technique active, exécution d'ordres inactive, aucun ordre réel envoyé, aucun service financier réel n'est offert ici. La boîte de simulation fonctionne en argent fictif (1 000&nbsp;$), étiquetée « simulation » partout, et ne se mélange jamais aux chiffres réels ci-dessus.</p>
       </footer>
     </div>
 
@@ -495,6 +496,11 @@
         var s = n.toLocaleString("fr-CA",{minimumFractionDigits:2, maximumFractionDigits:2});
         return s + " $ " + (cur === "CAD" ? "CA" : "US");
       }
+      function esc(s){
+        return String(s === null || s === undefined ? "" : s).replace(/[&<>"']/g, function(c){
+          return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+        });
+      }
 
       // ---- Liste des actifs (référence historique) ----
       var assetsEl = document.getElementById("assets");
@@ -506,8 +512,8 @@
           ? '<span class="chg muted">réf. 24 h n.d.</span>'
           : '<span class="chg ' + (a.chg >= 0 ? "up" : "down") + '">' + (a.chg >= 0 ? "+" : "") + a.chg.toLocaleString("fr-CA",{minimumFractionDigits:2, maximumFractionDigits:2}) + " %</span>";
         b.innerHTML =
-          '<span class="row1"><span><span class="sym">' + a.sym + '</span> <span class="name">' + a.name + '</span></span>' + chgHtml + '</span>' +
-          '<span class="row1" style="margin-top:4px"><span class="price">' + fmt(a.price, a.cur) + '</span><span class="name">Route : ' + a.route + '</span></span>' +
+          '<span class="row1"><span><span class="sym">' + esc(a.sym) + '</span> <span class="name">' + esc(a.name) + '</span></span>' + chgHtml + '</span>' +
+          '<span class="row1" style="margin-top:4px"><span class="price">' + esc(fmt(a.price, a.cur)) + '</span><span class="name">Route : ' + esc(a.route) + '</span></span>' +
           '<span class="tag">Instantané du 2 déc. 2026 — historique</span>';
         b.addEventListener("click", function(){ selectAsset(a.sym); });
         assetsEl.appendChild(b);
@@ -541,7 +547,7 @@
         function Y(v){ return padT + (H - padT - padB) * (1 - (v - lo) / (hi - lo)); }
         var pts = closes.map(function(v,i){ return X(i).toFixed(1) + "," + Y(v).toFixed(1); }).join(" ");
         var ticks = [lo, (lo+hi)/2, hi];
-        var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Courbe des clôtures récentes de ' + a.sym + '">';
+        var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Courbe des clôtures récentes de ' + esc(a.sym) + '">';
         ticks.forEach(function(t){
           var y = Y(t);
           svg += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="var(--line)" stroke-width="1"/>' +
@@ -567,7 +573,7 @@
           var len = C * pct / 100;
           html += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + COLORS[a.sym] + '" stroke-width="' + sw + '" stroke-dasharray="' + Math.max(len - 2, 0.5) + " " + (C - len + 2) + '" stroke-dashoffset="' + (-offset) + '" transform="rotate(-90 ' + cx + " " + cy + ')"/>';
           offset += len;
-          legend += '<li><span class="sw" style="background:' + COLORS[a.sym] + '"></span><strong>' + a.sym + '</strong>&nbsp;<span class="mono">' + pct + ' %</span></li>';
+          legend += '<li><span class="sw" style="background:' + COLORS[a.sym] + '"></span><strong>' + esc(a.sym) + '</strong>&nbsp;<span class="mono">' + pct + ' %</span></li>';
         });
         html += '<text x="' + cx + '" y="' + (cy - 2) + '" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">Risqué</text>' +
                 '<text x="' + cx + '" y="' + (cy + 16) + '" text-anchor="middle" font-size="11" fill="var(--muted)">cible non active</text>';
@@ -605,7 +611,7 @@
         var ul = document.getElementById("simLog");
         document.getElementById("simLogEmpty").style.display = "none";
         var li = document.createElement("li");
-        li.innerHTML = '<span class="t">' + simClock() + '</span><span class="kind">SIMULÉ</span><span></span>';
+        li.innerHTML = '<span class="t">' + esc(simClock()) + '</span><span class="kind">SIMULÉ</span><span></span>';
         li.lastChild.textContent = kind + " — " + text;
         ul.insertBefore(li, ul.firstChild);
         while (ul.children.length > 14){ ul.removeChild(ul.lastChild); }
@@ -662,8 +668,85 @@
         }
         return done;
       }
+      // Positions de simulation : DOM construit une seule fois, puis seules les
+      // valeurs qui changent sont réécrites via textContent ciblés (pas de re-render complet au tick).
+      var simPosEls = null;
+      function simEnsurePositions(){
+        if (simPosEls) return;
+        var posEl = document.getElementById("simPositions");
+        posEl.innerHTML = "";
+        simPosEls = {};
+        ASSETS.forEach(function(a){
+          var div = document.createElement("div");
+          div.className = "pos";
+          div.innerHTML = '<div class="r1"><span><strong>' + esc(a.sym) + '</strong> <span class="muted" style="font-size:12.5px">cible ' + ALLOC[a.sym] + ' %</span></span><span class="mono pos-val" style="font-weight:600"></span></div>' +
+                          '<div class="r2"><span class="pos-qty"></span><span class="pos-price"></span></div>' +
+                          '<div class="r2"><span>Profit simulé sur la position :</span><span class="pos-pnl"></span></div>';
+          posEl.appendChild(div);
+          simPosEls[a.sym] = { val: div.querySelector(".pos-val"), qty: div.querySelector(".pos-qty"), price: div.querySelector(".pos-price"), pnl: div.querySelector(".pos-pnl") };
+        });
+      }
+      function simSetText(el, txt){ if (el && el.textContent !== txt){ el.textContent = txt; } }
+      function simStateHtml(){
+        return sim.killed
+          ? "État : <strong>arrêtée — kill switch activé</strong>. Moteur coupé, positions fictives figées telles quelles : aucun tick, aucune transaction. Réinitialise pour repartir de 1 000&nbsp;$ fictifs."
+          : sim.autoPaused
+            ? "État : <strong>en pause automatique</strong> — l'onglet est masqué, le tick est suspendu et les positions fictives sont conservées. La simulation reprend dès que l'onglet redevient visible."
+            : sim.running
+              ? "État : <strong>en cours</strong> — prix simulés mis à jour toutes les 5 s · écoulé " + simClock() + " · 6 marchés fictifs actifs à 100 %."
+              : (sim.started
+                ? "État : <strong>en pause</strong> — écoulé " + simClock() + ". Les positions fictives sont conservées à l'écran."
+                : "État : <strong>arrêtée</strong> — aucun marché fictif actif.");
+      }
+      // Mise à jour ciblée : ne réécrit que les valeurs qui changent.
+      function simUpdateValues(){
+        var v = simValue();
+        var profit = v - SIM_START;
+        var invested = v - sim.cash;
+        simSetText(document.getElementById("simValue"), simMoney(v));
+        var pEl = document.getElementById("simProfit");
+        simSetText(pEl, (profit >= 0 ? "+" : "−") + simMoney(Math.abs(profit)).replace(" $", "") + " $");
+        var pc = profit >= 0 ? "var(--up)" : "var(--down)";
+        if (pEl.style.color !== pc){ pEl.style.color = pc; }
+        simSetText(document.getElementById("simProfitPct"),
+          (profit >= 0 ? "+" : "−") + Math.abs(profit / SIM_START * 100).toLocaleString("fr-CA",{minimumFractionDigits:2, maximumFractionDigits:2}) + " % depuis le départ fictif — profit simulé, pas un gain réel");
+        simSetText(document.getElementById("simInvested"), simMoney(invested));
+        simSetText(document.getElementById("simCash"), "Espèces fictives : " + simMoney(sim.cash));
+        simSetText(document.getElementById("simTrades"), sim.trades.toLocaleString("fr-CA"));
+        var st = document.getElementById("simState");
+        var sh = simStateHtml();
+        if (st.innerHTML !== sh){ st.innerHTML = sh; }
+        simEnsurePositions();
+        ASSETS.forEach(function(a){
+          var els = simPosEls[a.sym]; if (!els) return;
+          var q = sim.qty[a.sym], price = sim.prices[a.sym], val = q * price;
+          var pnl = q > 0 ? val - q * sim.avg[a.sym] : 0;
+          simSetText(els.val, simMoney(val));
+          simSetText(els.qty, "Qté fictive : " + q.toLocaleString("fr-CA",{minimumFractionDigits:2, maximumFractionDigits:6}));
+          simSetText(els.price, "Prix simulé : " + simMoney(price));
+          simSetText(els.pnl, q > 0 ? (pnl >= 0 ? "+" : "−") + simMoney(Math.abs(pnl)) : "—");
+          var cls = q > 0 ? (pnl >= 0 ? "up" : "down") : "";
+          if (els.pnl.className !== ("pos-pnl " + cls).trim()){ els.pnl.className = "pos-pnl" + (cls ? " " + cls : ""); }
+        });
+        // Courbe : met à jour les points de la polyline existante au lieu de reconstruire le SVG.
+        var box = document.getElementById("simChartBox");
+        var poly = box ? box.querySelector("polyline") : null;
+        var h = sim.history;
+        if (poly && h.length >= 2){
+          var W = 640, H = 150, padL = 64, padR = 14, padT = 12, padB = 22;
+          var min = Math.min.apply(null, h.concat([SIM_START])), max = Math.max.apply(null, h.concat([SIM_START]));
+          var span = (max - min) || 1;
+          var lo = min - span * 0.2, hi = max + span * 0.2;
+          var pts = h.map(function(val,i){
+            var x = padL + (W - padL - padR) * i / (h.length - 1);
+            var y = padT + (H - padT - padB) * (1 - (val - lo) / (hi - lo));
+            return x.toFixed(1) + "," + y.toFixed(1);
+          }).join(" ");
+          if (poly.getAttribute("points") !== pts){ poly.setAttribute("points", pts); }
+        }
+      }
       function simTick(){
-        sim.ticks++; sim.elapsed += 2;
+        sim.ticks++; sim.elapsed += 5;
         ASSETS.forEach(function(a){
           var drift = (Math.random() - 0.5) * 0.009 + 0.0004;
           sim.prices[a.sym] = Math.max(sim.prices[a.sym] * (1 + drift), 0.01);
@@ -671,47 +754,12 @@
         if (sim.ticks % 4 === 0){ simTradeCycle(); }
         sim.history.push(simValue());
         if (sim.history.length > 90){ sim.history.shift(); }
-        simRender();
+        simUpdateValues();
+        // La courbe complète n'est reconstruite qu'au besoin (premier tracé), pas à chaque tick.
+        var box = document.getElementById("simChartBox");
+        if (sim.history.length >= 2 && !(box && box.querySelector("svg"))){ simRenderChart(); }
       }
-      function simRender(){
-        var v = simValue();
-        var profit = v - SIM_START;
-        var invested = v - sim.cash;
-        var valEl = document.getElementById("simValue");
-        valEl.textContent = simMoney(v);
-        var pEl = document.getElementById("simProfit");
-        pEl.textContent = (profit >= 0 ? "+" : "−") + simMoney(Math.abs(profit)).replace(" $", "") + " $";
-        pEl.style.color = profit >= 0 ? "var(--up)" : "var(--down)";
-        document.getElementById("simProfitPct").textContent =
-          (profit >= 0 ? "+" : "−") + Math.abs(profit / SIM_START * 100).toLocaleString("fr-CA",{minimumFractionDigits:2, maximumFractionDigits:2}) + " % depuis le départ fictif — profit simulé, pas un gain réel";
-        document.getElementById("simInvested").textContent = simMoney(invested);
-        document.getElementById("simCash").textContent = "Espèces fictives : " + simMoney(sim.cash);
-        document.getElementById("simTrades").textContent = sim.trades.toLocaleString("fr-CA");
-        document.getElementById("simState").innerHTML = sim.killed
-          ? "État : <strong>arrêtée — kill switch activé</strong>. Moteur coupé, positions fictives figées telles quelles : aucun tick, aucune transaction. Réinitialise pour repartir de 1 000&nbsp;$ fictifs."
-          : sim.autoPaused
-            ? "État : <strong>en pause automatique</strong> — l'onglet est masqué, le tick est suspendu et les positions fictives sont conservées. La simulation reprend dès que l'onglet redevient visible."
-            : sim.running
-              ? "État : <strong>en cours</strong> — prix simulés mis à jour toutes les 2 s · écoulé " + simClock() + " · 6 marchés fictifs actifs à 100 %."
-              : (sim.started
-                ? "État : <strong>en pause</strong> — écoulé " + simClock() + ". Les positions fictives sont conservées à l'écran."
-                : "État : <strong>arrêtée</strong> — aucun marché fictif actif.");
-
-        var posEl = document.getElementById("simPositions");
-        var html = "";
-        ASSETS.forEach(function(a){
-          var q = sim.qty[a.sym], price = sim.prices[a.sym], val = q * price;
-          var pnl = q > 0 ? val - q * sim.avg[a.sym] : 0;
-          var pnlHtml = q > 0
-            ? '<span class="' + (pnl >= 0 ? "up" : "down") + '">' + (pnl >= 0 ? "+" : "−") + simMoney(Math.abs(pnl)) + '</span>'
-            : '<span>—</span>';
-          html += '<div class="pos"><div class="r1"><span><strong>' + a.sym + '</strong> <span class="muted" style="font-size:12.5px">cible ' + ALLOC[a.sym] + ' %</span></span><span class="mono" style="font-weight:600">' + simMoney(val) + '</span></div>' +
-                  '<div class="r2"><span>Qté fictive : ' + q.toLocaleString("fr-CA",{minimumFractionDigits:2, maximumFractionDigits:6}) + '</span><span>Prix simulé : ' + simMoney(price) + '</span></div>' +
-                  '<div class="r2"><span>Profit simulé sur la position :</span>' + pnlHtml + '</div></div>';
-        });
-        posEl.innerHTML = html;
-
-        // Courbe de la valeur simulée (SVG calculée depuis l'historique de la session)
+      function simRenderChart(){
         var box = document.getElementById("simChartBox");
         var h = sim.history;
         if (h.length < 2){
@@ -726,10 +774,10 @@
         function Y(val){ return padT + (H - padT - padB) * (1 - (val - lo) / (hi - lo)); }
         var pts = h.map(function(val,i){ return X(i).toFixed(1) + "," + Y(val).toFixed(1); }).join(" ");
         var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Courbe de la valeur simulée du portefeuille fictif de 1 000 dollars">';
-        [lo, (lo + hi) / 2, hi].forEach(function(t){
-          var y = Y(t);
+        [lo, (lo + hi) / 2, hi].forEach(function(tt){
+          var y = Y(tt);
           svg += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="var(--line)" stroke-width="1"/>' +
-                 '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="var(--muted)">' + Math.round(t).toLocaleString("fr-CA") + ' $</text>';
+                 '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="var(--muted)">' + Math.round(tt).toLocaleString("fr-CA") + ' $</text>';
         });
         var yBase = Y(SIM_START);
         svg += '<line x1="' + padL + '" y1="' + yBase + '" x2="' + (W - padR) + '" y2="' + yBase + '" stroke="var(--warn-line)" stroke-width="1.5" stroke-dasharray="5 4"/>' +
@@ -738,6 +786,10 @@
         svg += '<text x="' + padL + '" y="' + (H - 4) + '" font-size="11" fill="var(--muted)">Valeur simulée du portefeuille fictif — session en cours</text>';
         svg += "</svg>";
         box.innerHTML = svg;
+      }
+      function simRender(){
+        simUpdateValues();
+        simRenderChart();
       }
       function simSetButtons(){
         document.getElementById("simStart").disabled = sim.running || sim.killed;
@@ -757,10 +809,10 @@
           ASSETS.forEach(function(a){
             if (ALLOC[a.sym] > 0){ simBuy(a.sym, SIM_START * ALLOC[a.sym] / 100, "allocation initiale fictive, cible " + ALLOC[a.sym] + " %"); }
           });
-          simLog("MOTEUR", "mode multi auto transactions activé en simulation — 6 marchés fictifs, rééquilibrage automatique toutes les ~8 s");
+          simLog("MOTEUR", "mode multi auto transactions activé en simulation — 6 marchés fictifs, rééquilibrage automatique toutes les ~20 s");
         }
         sim.running = true;
-        sim.timer = setInterval(simTick, 2000);
+        sim.timer = setInterval(simTick, 5000);
         simSetButtons(); simRender();
       });
       document.getElementById("simPause").addEventListener("click", function(){
@@ -788,7 +840,7 @@
           }
         } else if (sim.autoPaused && !sim.killed){
           sim.autoPaused = false; sim.running = true;
-          sim.timer = setInterval(simTick, 2000);
+          sim.timer = setInterval(simTick, 5000);
           simLog("REPRISE AUTO", "onglet visible — simulation reprise");
           simSetButtons(); simRender();
         }
@@ -796,6 +848,7 @@
       document.getElementById("simReset").addEventListener("click", function(){
         simStopTimer();
         simResetState();
+        simPosEls = null;
         document.getElementById("simLog").innerHTML = "";
         document.getElementById("simLogEmpty").style.display = "";
         simSetButtons(); simRender();
@@ -805,7 +858,7 @@
       simRender();
 
       // ---- Serveur Cloudflare (fame-server) : santé + cours en direct ----
-      // C'est le serveur qui a remplacé l'ancienne passerelle, hors service.
+      // C'est le serveur qui a remplacé l'ancien serveur, hors service.
       var SERVER = "https://fame-server.thastevefame.workers.dev";
 
       function checkServer(){
@@ -829,35 +882,66 @@
         return n.toLocaleString("fr-CA",{minimumFractionDigits:dec, maximumFractionDigits:dec});
       }
 
+      // Cours persistés en localStorage : affichés hors-ligne au rechargement en attendant le serveur.
+      var QUOTES_KEY = "marketpulse.quotes.v1";
+      function renderQuotes(d, offline){
+        var box = document.getElementById("quotes");
+        var empty = document.getElementById("quotesEmpty");
+        var meta = document.getElementById("quotesMeta");
+        var html = "";
+        d.quotes.forEach(function(q){
+          var priceNum = Number(q.price);
+          var chg = (q.previousClose && q.previousClose !== 0 && isFinite(priceNum))
+            ? (priceNum - q.previousClose) / q.previousClose * 100 : null;
+          var chgHtml = chg === null
+            ? '<span class="chg muted">n.d.</span>'
+            : '<span class="chg ' + (chg >= 0 ? "up" : "down") + '">' + (chg >= 0 ? "+" : "") + chg.toLocaleString("fr-CA",{minimumFractionDigits:2, maximumFractionDigits:2}) + " %</span>";
+          var priceTxt = isFinite(priceNum) ? quotePrice(priceNum) : String(q.price === null || q.price === undefined ? "" : q.price);
+          html += '<div class="quote"><span class="row1"><span><span class="sym">' + esc(q.label) + '</span> <span class="name">' + esc(q.symbol) + '</span></span>' + chgHtml + '</span>' +
+                  '<span class="row1" style="margin-top:4px"><span class="price">' + esc(priceTxt) + ' <span style="font-size:13px;font-weight:400;color:var(--muted)">USD</span></span><span class="name">USD</span></span></div>';
+        });
+        box.innerHTML = html;
+        empty.style.display = "none";
+        var when = d.fetchedAt ? new Date(d.fetchedAt) : null;
+        meta.textContent = "Source : " + (d.source || "serveur Cloudflare") + (when ? " · relevé à " + when.toLocaleTimeString("fr-CA") : "") + (d.cached ? " · servi depuis le cache du serveur" : "") + (offline ? " · cours enregistrés affichés hors-ligne" : "") + " · devises en USD.";
+      }
+      function loadCachedQuotes(){
+        try {
+          var raw = localStorage.getItem(QUOTES_KEY);
+          if (!raw) return null;
+          var d = JSON.parse(raw);
+          if (!d || !d.quotes || !d.quotes.length) return null;
+          return d;
+        } catch (e) { return null; }
+      }
       function loadQuotes(){
         var box = document.getElementById("quotes");
         var empty = document.getElementById("quotesEmpty");
         var meta = document.getElementById("quotesMeta");
+        // Au rechargement, afficher d'abord les cours enregistrés (hors-ligne) s'il n'y a encore rien à l'écran.
+        if (!box.children.length){
+          var cached0 = loadCachedQuotes();
+          if (cached0){ renderQuotes(cached0, true); }
+        }
         fetch(SERVER + "/api/quotes")
           .then(function(r){ if (!r.ok) throw new Error("quotes " + r.status); return r.json(); })
           .then(function(d){
             if (!d || !d.quotes || !d.quotes.length) throw new Error("no quotes");
-            var html = "";
-            d.quotes.forEach(function(q){
-              var chg = (q.previousClose && q.previousClose !== 0)
-                ? (q.price - q.previousClose) / q.previousClose * 100 : null;
-              var chgHtml = chg === null
-                ? '<span class="chg muted">n.d.</span>'
-                : '<span class="chg ' + (chg >= 0 ? "up" : "down") + '">' + (chg >= 0 ? "+" : "") + chg.toLocaleString("fr-CA",{minimumFractionDigits:2, maximumFractionDigits:2}) + " %</span>";
-              html += '<div class="quote"><span class="row1"><span><span class="sym">' + q.label + '</span> <span class="name">' + q.symbol + '</span></span>' + chgHtml + '</span>' +
-                      '<span class="row1" style="margin-top:4px"><span class="price">' + quotePrice(q.price) + '</span><span class="name">' + (q.currency || "") + '</span></span></div>';
-            });
-            box.innerHTML = html;
-            empty.style.display = "none";
-            var when = d.fetchedAt ? new Date(d.fetchedAt) : null;
-            meta.textContent = "Source : " + (d.source || "serveur Cloudflare") + (when ? " · relevé à " + when.toLocaleTimeString("fr-CA") : "") + (d.cached ? " · servi depuis le cache du serveur" : "") + ".";
+            try { localStorage.setItem(QUOTES_KEY, JSON.stringify(d)); } catch (e) {}
+            renderQuotes(d, false);
           })
           .catch(function(){
-            if (!box.children.length){
+            var cached = loadCachedQuotes();
+            if (cached){
+              renderQuotes(cached, true);
+              meta.textContent += " Nouvelle tentative automatique dans 60 secondes.";
+            } else if (!box.children.length){
               empty.textContent = "Cours en direct indisponibles pour le moment : le serveur Cloudflare n'a pas répondu. La référence historique du 2 déc. 2026 ci-dessous reste affichée telle quelle.";
               empty.style.display = "";
+              meta.textContent = "Nouvelle tentative automatique dans 60 secondes.";
+            } else {
+              meta.textContent = "Nouvelle tentative automatique dans 60 secondes.";
             }
-            meta.textContent = "Nouvelle tentative automatique dans 60 secondes.";
           });
       }
 
