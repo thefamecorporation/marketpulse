@@ -268,6 +268,7 @@
 
       <section aria-label="Cours en direct via le serveur Cloudflare">
         <h2>Cours en direct — serveur Cloudflare</h2>
+        <div class="msg err show" role="alert">Ordres inactifs — aucune connexion technique : aucun ordre réel ne peut être envoyé depuis cette page, l'exécution est inactive pour tous les clients.</div>
         <p class="muted" style="max-width:70ch">Les cours ci-dessous sont lus en direct sur le serveur Cloudflare de Fame (<span class="mono">fame-server</span>), avec bascule automatique vers le serveur de secours si le principal ne répond pas : indices, devises, or, BTC et ETH, rafraîchis toutes les 60 secondes. <span id="quotesMeta">Chargement des cours…</span></p>
         <div class="quotes" id="quotes"></div>
         <p class="empty" id="quotesEmpty">Connexion au serveur Cloudflare en cours…</p>
@@ -828,7 +829,7 @@
           simLog("MOTEUR", "mode multi auto transactions activé en simulation — 6 marchés fictifs, rééquilibrage automatique toutes les ~20 s");
         }
         sim.running = true;
-        sim.timer = setInterval(simTick, 5000);
+        sim.timer = setInterval(simTick, 10000);
         simSetButtons(); simRender();
       });
       document.getElementById("simPause").addEventListener("click", function(){
@@ -856,7 +857,7 @@
           }
         } else if (sim.autoPaused && !sim.killed){
           sim.autoPaused = false; sim.running = true;
-          sim.timer = setInterval(simTick, 5000);
+          sim.timer = setInterval(simTick, 10000);
           simLog("REPRISE AUTO", "onglet visible — simulation reprise");
           simSetButtons(); simRender();
         }
