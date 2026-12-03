@@ -47,6 +47,7 @@
       .hero .lede{ font-size:17px; max-width:68ch; }
       .honest{ background:var(--warn-bg); border:1px solid var(--warn-line); color:var(--warn-ink); border-radius:10px; padding:14px 16px; margin:16px 0 4px; font-size:14.5px; }
       .honest strong{ font-weight:700; }
+      .orders-banner{ background:var(--warn-bg); border:1px solid var(--warn-line); color:var(--warn-ink); border-radius:10px; padding:12px 16px; margin:18px 0 0; font-size:15px; font-weight:600; }
       .honest ul{ margin:8px 0 0 18px; padding:0; }
       .honest li{ margin:4px 0; }
 
@@ -164,7 +165,14 @@
       </div>
     </div>
 
+    <noscript>
+      <div class="wrap">
+        <p class="honest" role="note"><strong>JavaScript désactivé :</strong> les cours en direct, le statut des serveurs et la boîte de simulation ne peuvent pas se charger. La référence historique du 2 déc. 2026 et les informations ci-dessous restent consultables.</p>
+      </div>
+    </noscript>
+
     <div class="wrap">
+      <div class="orders-banner" role="note">Ordres inactifs — aucune connexion technique : aucun ordre ne peut partir de cette page, l'exécution reste inactive pour tous les clients.</div>
       <header class="hero">
         <h1>MarketPulse</h1>
         <p class="lede">L'auto-investissement de l'écosystème, piloté par <strong>OMEGA AI</strong> : elle surveille les marchés, propose les achats selon les règles de chaque client, et — une fois l'exécution branchée — les ordres partiraient chez le courtier : <strong>NDAX</strong> pour la crypto au Canada, un courtier actions pour la Bourse. <strong>La connexion MarketPulse + NDAX est préparée ici comme un parcours générique</strong> : chaque futur client de MarketPulse relie <strong>son propre compte NDAX</strong>, avec ses propres chiffres, en lecture seule d'abord.</p>
@@ -572,7 +580,7 @@
         closes.forEach(function(v,i){
           svg += '<circle cx="' + X(i) + '" cy="' + Y(v) + '" r="4" fill="' + COLORS[a.sym] + '"/>' +
                  '<text x="' + X(i) + '" y="' + (Y(v) - 10) + '" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">' + v.toLocaleString("fr-CA",{minimumFractionDigits:2, maximumFractionDigits:2}) + '</text>' +
-                 '<text x="' + X(i) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" fill="var(--muted)">' + labels[i] + '</text>';
+                 '<text x="' + X(i) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" fill="var(--muted)">' + esc(labels[i]) + '</text>';
         });
         svg += "</svg>";
         box.innerHTML = svg;
@@ -972,13 +980,17 @@
             ? '<span class="chg muted">n.d.</span>'
             : '<span class="chg ' + (chg >= 0 ? "up" : "down") + '">' + (chg >= 0 ? "+" : "") + chg.toLocaleString("fr-CA",{minimumFractionDigits:2, maximumFractionDigits:2}) + " %</span>";
           var priceTxt = isFinite(priceNum) ? quotePrice(priceNum) : String(q.price === null || q.price === undefined ? "" : q.price);
+          // Devise propre à chaque cours (q.currency) ; elle peut être absente (null) — ex. Euro Stoxx 50, un indice sans devise.
+          var cur = (q.currency === null || q.currency === undefined || q.currency === "") ? null : String(q.currency);
+          var curHtml = cur ? ' <span style="font-size:13px;font-weight:400;color:var(--muted)">' + esc(cur) + '</span>' : "";
+          var curName = cur ? '<span class="name">' + esc(cur) + '</span>' : '<span class="name">devise n.d.</span>';
           html += '<div class="quote"><span class="row1"><span><span class="sym">' + esc(q.label) + '</span> <span class="name">' + esc(q.symbol) + '</span></span>' + chgHtml + '</span>' +
-                  '<span class="row1" style="margin-top:4px"><span class="price">' + esc(priceTxt) + ' <span style="font-size:13px;font-weight:400;color:var(--muted)">USD</span></span><span class="name">USD</span></span></div>';
+                  '<span class="row1" style="margin-top:4px"><span class="price">' + esc(priceTxt) + curHtml + '</span>' + curName + '</span></div>';
         });
         box.innerHTML = html;
         empty.style.display = "none";
         var when = d.fetchedAt ? new Date(d.fetchedAt) : null;
-        meta.textContent = "Source : " + (d.source || "serveur Cloudflare") + " · Serveur utilisé : " + activeServerName + (when ? " · relevé à " + when.toLocaleTimeString("fr-CA") : "") + (d.cached ? " · servi depuis le cache du serveur" : "") + (offline ? " · cours enregistrés affichés hors-ligne" : "") + " · devises en USD.";
+        meta.textContent = "Source : " + (d.source || "serveur Cloudflare") + " · Serveur utilisé : " + activeServerName + (when ? " · relevé à " + when.toLocaleTimeString("fr-CA") : "") + (d.cached ? " · servi depuis le cache du serveur" : "") + (offline ? " · cours enregistrés affichés hors-ligne" : "") + " · devise propre à chaque cours.";
       }
       function loadCachedQuotes(){
         try {
@@ -1021,11 +1033,16 @@
           });
       }
 
+      // Un seul cycle de 60 s : statut du serveur + cours, fusionnés.
+      // Onglet masqué : le cycle est sauté (aucun appel réseau inutile) ; il reprend au prochain passage visible.
+      function refreshCycle(){
+        if (document.hidden) return;
+        checkServer();
+        loadQuotes();
+      }
       updateConnectorPanel();
-      checkServer();
-      loadQuotes();
-      setInterval(loadQuotes, 60000);
-      setInterval(checkServer, 60000);
+      refreshCycle();
+      setInterval(refreshCycle, 60000);
     </script>
   </body>
 </html>
