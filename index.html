@@ -47,7 +47,6 @@
       .hero .lede{ font-size:17px; max-width:68ch; }
       .honest{ background:var(--warn-bg); border:1px solid var(--warn-line); color:var(--warn-ink); border-radius:10px; padding:14px 16px; margin:16px 0 4px; font-size:14.5px; }
       .honest strong{ font-weight:700; }
-      .orders-banner{ background:var(--warn-bg); border:1px solid var(--warn-line); color:var(--warn-ink); border-radius:10px; padding:12px 16px; margin:18px 0 0; font-size:15px; font-weight:600; }
       .honest ul{ margin:8px 0 0 18px; padding:0; }
       .honest li{ margin:4px 0; }
 
@@ -100,7 +99,6 @@
       .btn.danger{ background:var(--down); border-color:var(--down); color:#ffffff; }
       .btn:disabled{ opacity:.5; cursor:not-allowed; background:var(--surface2); color:var(--muted); border-color:var(--line); }
       a.btn{ text-decoration:none; }
-      a.btn.auto{ width:auto; }
       .empty{ color:var(--muted); font-size:14.5px; padding:14px 4px; text-align:center; border:1px dashed var(--line); border-radius:10px; margin-top:8px; }
 
       .donut-wrap{ display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
@@ -155,13 +153,11 @@
     <div class="statusbar" role="status">
       <div class="inner">
         <span class="pill real"><span class="dot"></span>Mode réel seulement</span>
-        <span class="pill"><span class="dot"></span>Boîte de simulation : 1 000 $ fictifs — séparée du réel</span>
-        <a href="#simulation" class="pill sim" style="text-decoration:none"><span class="dot"></span>Voir la simulation (1 000 $ fictifs)</a>
+        <a href="#simulation" class="pill sim" style="text-decoration:none"><span class="dot"></span>Simulation : 1 000 $ fictifs — séparée du réel</a>
         <span class="pill"><span class="dot"></span>Connexion NDAX : parcours client — lecture seule d'abord</span>
         <span class="pill off"><span class="dot"></span>Exécution d'ordres : inactive</span>
         <span class="pill"><span class="dot"></span>Superviseur : OMEGA AI</span>
         <span class="pill" id="serverPill"><span class="dot"></span>Serveur Cloudflare : vérification en cours…</span>
-        <span class="muted">Exemple Steve : instantané saisi le 2 déc. 2026 — aucune connexion technique active</span>
       </div>
     </div>
 
@@ -172,7 +168,6 @@
     </noscript>
 
     <div class="wrap">
-      <div class="orders-banner" role="note">Ordres inactifs — aucune connexion technique : aucun ordre ne peut partir de cette page, l'exécution reste inactive pour tous les clients.</div>
       <header class="hero">
         <h1>MarketPulse</h1>
         <p class="lede">L'auto-investissement de l'écosystème, piloté par <strong>OMEGA AI</strong> : elle surveille les marchés, propose les achats selon les règles de chaque client, et — une fois l'exécution branchée — les ordres partiraient chez le courtier : <strong>NDAX</strong> pour la crypto au Canada, un courtier actions pour la Bourse. <strong>La connexion MarketPulse + NDAX est préparée ici comme un parcours générique</strong> : chaque futur client de MarketPulse relie <strong>son propre compte NDAX</strong>, avec ses propres chiffres, en lecture seule d'abord.</p>
@@ -183,8 +178,7 @@
             <li><strong>Lecture seule d'abord :</strong> la première étape ne fait que constater le solde et les avoirs. Aucun ordre n'est prétendu envoyé, et aucun ne peut partir d'ici.</li>
             <li><strong>Périmètre de la connexion : ordres autorisés, retraits interdits.</strong> Même le jour où l'exécution sera branchée, la connexion ne doit jamais pouvoir retirer des fonds d'un compte NDAX.</li>
             <li><strong>Aucune clé API n'est demandée ni affichée dans cette page</strong> — pas plus que le mot de passe ou le code 2FA d'un client. Les identifiants restent chez NDAX ; une clé, si elle existe un jour, vivra côté serveur sécurisé, jamais ici.</li>
-            <li><strong>Exemple affiché sur cette page : le compte de Steve, en instantané.</strong> Solde saisi le 2 déc. 2026 : 0,66&nbsp;$ CA, puis 0,67&nbsp;$ CA une minute plus tard — juste la fluctuation du prix du BTC, le montant de BTC n'a pas changé ; avoirs : 0,00000777 BTC seulement, CAD et USD à 0. C'est un exemple daté, pas le compte «&nbsp;des clients&nbsp;».</li>
-            <li>Stratégie notée pour l'exemple de Steve : profil <strong>Risqué</strong>, objectif de profit <strong>+20&nbsp;%</strong> — une cible, jamais un rendement garanti. Chaque client fixera les siens : actifs visés, montant maximal et perte maximale restent à confirmer avant toute activation.</li>
+            <li><strong>Exemple affiché sur cette page : le compte de Steve, en instantané daté du 2 déc. 2026</strong> (solde 0,67&nbsp;$ CA, 0,00000777 BTC) — détail dans la section « Exemple » ci-dessous. Ce n'est pas le compte «&nbsp;des clients&nbsp;». Stratégie de l'exemple : profil <strong>Risqué</strong>, objectif de profit <strong>+20&nbsp;%</strong> — une cible, jamais un rendement garanti. Chaque client fixera les siens : actifs visés, montant maximal et perte maximale restent à confirmer avant toute activation.</li>
           </ul>
         </div>
       </header>
@@ -269,7 +263,6 @@
             <li><span class="k">Cours en direct</span><span class="v" id="connQuotes">Via le serveur actif — rafraîchis toutes les 60 s</span></li>
             <li><span class="k">NDAX</span><span class="v">Ordres autorisés — retraits interdits — connexion réelle non branchée</span></li>
           </ul>
-          <p class="small muted" style="margin-top:10px">NDAX : affiché honnêtement — aucun ordre réel ne part d'ici et la connexion technique n'est pas branchée. Seuls les cours publics passent par le serveur (principal ou secours).</p>
         </div>
       </section>
 
@@ -365,7 +358,7 @@
           <div class="card">
             <h3>Journal — activité réelle</h3>
             <p class="sub">Chaque exécution, refus ou blocage réel d'OMEGA AI serait consigné ici, horodaté.</p>
-            <p class="empty">Un événement réel à consigner : instantané du compte de Steve (SteveFame) saisi le 2 déc. 2026, solde 0,66&nbsp;$ puis 0,67&nbsp;$ CA, 0,00000777 BTC.<br />Aucun ordre envoyé, aucune exécution.</p>
+            <p class="empty">Un événement réel à consigner : l'instantané du compte de Steve saisi le 2 déc. 2026 (section « Exemple » ci-dessus).<br />Aucun ordre envoyé, aucune exécution.</p>
           </div>
         </div>
       </section>
@@ -382,8 +375,8 @@
               <li class="done"><span class="box"></span><span>Parcours générique défini : chaque futur client relie son propre compte NDAX, avec ses propres chiffres, en lecture seule d'abord</span></li>
               <li class="done"><span class="box"></span><span>Exemple Steve : compte NDAX ouvert (SteveFame) ; solde constaté le 2 déc. 2026 pendant qu'il était connecté lui-même, puis saisi ici en instantané</span></li>
               <li class="done"><span class="box"></span><span>Stratégie de l'exemple, donnée le 2 déc. 2026 : profil Risqué, objectif de profit +20&nbsp;% (une cible, jamais un rendement garanti) — chaque client fixera la sienne</span></li>
-              <li class="done"><span class="box"></span><span>Montant de 0,65&nbsp;$ clarifié : c'était le solde du compte de Steve</span></li>
               <li class="done"><span class="box"></span><span>Exemple Steve — solde saisi le 2 déc. 2026 : 0,66&nbsp;$ CA, puis 0,67&nbsp;$ CA — avoirs : 0,00000777 BTC seulement, CAD et USD à 0</span></li>
+              <li class="done"><span class="box"></span><span>Montant de 0,65&nbsp;$ — Clarifié : c'était le solde</span></li>
               <li class="done"><span class="box"></span><span>Périmètre de la connexion, pour tous les clients : ordres autorisés, retraits interdits — aucun droit de retrait ne doit être accordé à la connexion</span></li>
               <li><span class="box"></span><span>Alimenter son compte (chaque client, chez NDAX) : dans l'exemple de Steve, avec 0,67&nbsp;$ CA seulement, les frais absorberaient la totalité et aucun investissement réel ne peut fonctionner</span></li>
               <li><span class="box"></span><span>Confirmer les actifs visés (BTC, ETH, actions — lesquels, exactement)</span></li>
@@ -481,7 +474,7 @@
 
       <footer>
         <p><strong>Sources de l'instantané de cours</strong> (recueilli le 2 décembre 2026, ~03 h 28 HNE — référence historique, pas un flux en direct) — Actions, clôture du 1<sup>er</sup> déc. 2026 : Finnhub / MarketBeat / StockAnalysis (AAPL 351,19 $ US, −0,79&nbsp;% · NVDA 156,67 $ US, +2,70&nbsp;% · MSFT 475,46 $ US, −2,41&nbsp;% · SHOP.TO 201,29 $ CA, +2,69&nbsp;%). Crypto, taux de référence du 2 déc. : BriefDash / Kraken pour BTC (85 328 $ CA), Hotcoin pour ETH (2 388,30 $ CA, −1,57&nbsp;% sur 24 h). Les prix varient d'une plateforme à l'autre et cet instantané ne se rafraîchit pas tout seul : une nouvelle version de la page est nécessaire pour des cours plus récents.</p>
-        <p>MarketPulse fait partie de l'écosystème supervisé par OMEGA AI, aux côtés de Relay, Business Ultimum, Bunkers OS et WB1. État actuel : mode réel seulement, parcours de connexion NDAX générique préparé pour les futurs clients (chacun relie son propre compte, en lecture seule d'abord, ordres autorisés / retraits interdits, aucune clé API demandée ni affichée), exemple de Steve affiché en instantané saisi le 2 déc. 2026 (solde 0,67&nbsp;$ CA, 0,00000777 BTC) — aucune connexion technique active, exécution d'ordres inactive, aucun ordre réel envoyé, aucun service financier réel n'est offert ici. La boîte de simulation fonctionne en argent fictif (1 000&nbsp;$), étiquetée « simulation » partout, et ne se mélange jamais aux chiffres réels ci-dessus.</p>
+        <p>MarketPulse fait partie de l'écosystème supervisé par OMEGA AI, aux côtés de Relay, Business Ultimum, Bunkers OS et WB1. État actuel : aucune connexion technique active, exécution d'ordres inactive, aucun ordre réel envoyé — le parcours NDAX, l'instantané de Steve et la simulation étiquetée sont détaillés dans les sections ci-dessus.</p>
       </footer>
     </div>
 
@@ -883,8 +876,6 @@
       // ---- Multi-connecteur : serveur principal, puis serveur de secours ----
       var SERVER_MAIN = "https://fame-server.thastevefame.workers.dev";
       var SERVER_BACKUP = "https://fame-server-backup.thastevefame.workers.dev";
-      var SERVER = SERVER_MAIN;
-      var activeServerUrl = SERVER_MAIN;
       var activeServerName = "principal";
       var serverState = { main: null, backup: null };
 
@@ -898,8 +889,8 @@
         var q = document.getElementById("connQuotes");
         if (q) q.textContent = "Via le serveur " + activeServerName + " — rafraîchis toutes les 60 s";
       }
-      function setActiveServer(url, name){
-        activeServerUrl = url; activeServerName = name; SERVER = url;
+      function setActiveServer(name){
+        activeServerName = name;
         updateConnectorPanel();
       }
       function fetchJson(url){
@@ -916,14 +907,14 @@
       function fetchWithFailover(path){
         return fetchJson(SERVER_MAIN + path).then(function(d){
           serverState.main = true;
-          setActiveServer(SERVER_MAIN, "principal");
+          setActiveServer("principal");
           return { data: d, url: SERVER_MAIN, name: "principal" };
         }).catch(function(){
           serverState.main = false;
           updateConnectorPanel();
           return fetchJson(SERVER_BACKUP + path).then(function(d){
             serverState.backup = true;
-            setActiveServer(SERVER_BACKUP, "secours");
+            setActiveServer("secours");
             return { data: d, url: SERVER_BACKUP, name: "secours" };
           }).catch(function(e){
             serverState.backup = false;
