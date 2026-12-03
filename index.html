@@ -250,9 +250,24 @@
         </div>
       </section>
 
+      <section aria-label="Connecteurs">
+        <div class="card">
+          <h2>Connecteurs</h2>
+          <p class="sub">Multi-connecteur : les cours et le statut essaient d'abord le serveur principal, puis le serveur de secours si le principal ne répond pas. La page affiche le serveur utilisé.</p>
+          <ul class="params">
+            <li><span class="k">Serveur principal — cours et statut</span><span class="v" id="connPrimary">Vérification en cours…</span></li>
+            <li><span class="k">Serveur de secours — cours et statut</span><span class="v" id="connBackup">En réserve — vérification en cours…</span></li>
+            <li><span class="k">Serveur utilisé actuellement</span><span class="v" id="connUsed">—</span></li>
+            <li><span class="k">Cours en direct</span><span class="v" id="connQuotes">Via le serveur actif — rafraîchis toutes les 60 s</span></li>
+            <li><span class="k">NDAX</span><span class="v">Ordres autorisés — retraits interdits — connexion réelle non branchée</span></li>
+          </ul>
+          <p class="small muted" style="margin-top:10px">NDAX : affiché honnêtement — aucun ordre réel ne part d'ici et la connexion technique n'est pas branchée. Seuls les cours publics passent par le serveur (principal ou secours).</p>
+        </div>
+      </section>
+
       <section aria-label="Cours en direct via le serveur Cloudflare">
         <h2>Cours en direct — serveur Cloudflare</h2>
-        <p class="muted" style="max-width:70ch">Les cours ci-dessous sont lus en direct sur le nouveau serveur Cloudflare de Fame (<span class="mono">fame-server</span>), qui a remplacé l'ancien serveur : indices, devises, or, BTC et ETH, rafraîchis toutes les 60 secondes. <span id="quotesMeta">Chargement des cours…</span></p>
+        <p class="muted" style="max-width:70ch">Les cours ci-dessous sont lus en direct sur le serveur Cloudflare de Fame (<span class="mono">fame-server</span>), avec bascule automatique vers le serveur de secours si le principal ne répond pas : indices, devises, or, BTC et ETH, rafraîchis toutes les 60 secondes. <span id="quotesMeta">Chargement des cours…</span></p>
         <div class="quotes" id="quotes"></div>
         <p class="empty" id="quotesEmpty">Connexion au serveur Cloudflare en cours…</p>
       </section>
@@ -857,23 +872,83 @@
       simSetButtons();
       simRender();
 
-      // ---- Serveur Cloudflare (fame-server) : santé + cours en direct ----
-      // C'est le serveur qui a remplacé l'ancien serveur, hors service.
-      var SERVER = "https://fame-server.thastevefame.workers.dev";
+      // ---- Multi-connecteur : serveur principal, puis serveur de secours ----
+      var SERVER_MAIN = "https://fame-server.thastevefame.workers.dev";
+      var SERVER_BACKUP = "https://fame-server-backup.thastevefame.workers.dev";
+      var SERVER = SERVER_MAIN;
+      var activeServerUrl = SERVER_MAIN;
+      var activeServerName = "principal";
+      var serverState = { main: null, backup: null };
+
+      function updateConnectorPanel(){
+        var p = document.getElementById("connPrimary");
+        if (p) p.textContent = serverState.main === null ? "Vérification en cours…" : (serverState.main ? "En ligne" : "Injoignable");
+        var b = document.getElementById("connBackup");
+        if (b) b.textContent = serverState.backup === null ? "En réserve — vérification en cours…" : (serverState.backup ? "En ligne — prêt en secours" : "Injoignable");
+        var u = document.getElementById("connUsed");
+        if (u) u.textContent = activeServerName === "secours" ? "Secours — fame-server-backup" : "Principal — fame-server";
+        var q = document.getElementById("connQuotes");
+        if (q) q.textContent = "Via le serveur " + activeServerName + " — rafraîchis toutes les 60 s";
+      }
+      function setActiveServer(url, name){
+        activeServerUrl = url; activeServerName = name; SERVER = url;
+        updateConnectorPanel();
+      }
+      function fetchJson(url){
+        var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function(){ try { ctrl.abort(); } catch(e){} }, 8000) : null;
+        var opts = ctrl ? { signal: ctrl.signal } : {};
+        return fetch(url, opts).then(function(r){
+          if (timer) clearTimeout(timer);
+          if (!r.ok) throw new Error("http " + r.status);
+          return r.json();
+        }).catch(function(e){ if (timer) clearTimeout(timer); throw e; });
+      }
+      // Essaie le principal d'abord, puis le secours. Résout {data, url, name}.
+      function fetchWithFailover(path){
+        return fetchJson(SERVER_MAIN + path).then(function(d){
+          serverState.main = true;
+          setActiveServer(SERVER_MAIN, "principal");
+          return { data: d, url: SERVER_MAIN, name: "principal" };
+        }).catch(function(){
+          serverState.main = false;
+          updateConnectorPanel();
+          return fetchJson(SERVER_BACKUP + path).then(function(d){
+            serverState.backup = true;
+            setActiveServer(SERVER_BACKUP, "secours");
+            return { data: d, url: SERVER_BACKUP, name: "secours" };
+          }).catch(function(e){
+            serverState.backup = false;
+            updateConnectorPanel();
+            throw e;
+          });
+        });
+      }
+      function probeBackup(){
+        fetchJson(SERVER_BACKUP + "/api/health").then(function(d){
+          serverState.backup = !!(d && d.status === "ok");
+          updateConnectorPanel();
+        }).catch(function(){ serverState.backup = false; updateConnectorPanel(); });
+      }
 
       function checkServer(){
         var pill = document.getElementById("serverPill");
-        fetch(SERVER + "/api/health")
-          .then(function(r){ if (!r.ok) throw new Error("health " + r.status); return r.json(); })
-          .then(function(d){
+        fetchWithFailover("/api/health")
+          .then(function(res){
+            var d = res.data;
             if (d && d.status === "ok"){
               pill.className = "pill on";
-              pill.innerHTML = '<span class="dot"></span>Serveur Cloudflare : en ligne — cours en direct';
+              pill.innerHTML = res.name === "secours"
+                ? '<span class="dot"></span>Serveur utilisé : secours — principal injoignable, cours en direct via le secours'
+                : '<span class="dot"></span>Serveur utilisé : principal — en ligne, cours en direct';
+              updateConnectorPanel();
+              if (res.name === "principal") probeBackup();
             } else { throw new Error("health not ok"); }
           })
           .catch(function(){
             pill.className = "pill off";
-            pill.innerHTML = '<span class="dot"></span>Serveur Cloudflare : injoignable — référence historique ci-dessous';
+            pill.innerHTML = '<span class="dot"></span>Serveurs principal et secours : injoignables — référence historique ci-dessous';
+            updateConnectorPanel();
           });
       }
 
@@ -903,7 +978,7 @@
         box.innerHTML = html;
         empty.style.display = "none";
         var when = d.fetchedAt ? new Date(d.fetchedAt) : null;
-        meta.textContent = "Source : " + (d.source || "serveur Cloudflare") + (when ? " · relevé à " + when.toLocaleTimeString("fr-CA") : "") + (d.cached ? " · servi depuis le cache du serveur" : "") + (offline ? " · cours enregistrés affichés hors-ligne" : "") + " · devises en USD.";
+        meta.textContent = "Source : " + (d.source || "serveur Cloudflare") + " · Serveur utilisé : " + activeServerName + (when ? " · relevé à " + when.toLocaleTimeString("fr-CA") : "") + (d.cached ? " · servi depuis le cache du serveur" : "") + (offline ? " · cours enregistrés affichés hors-ligne" : "") + " · devises en USD.";
       }
       function loadCachedQuotes(){
         try {
@@ -923,12 +998,13 @@
           var cached0 = loadCachedQuotes();
           if (cached0){ renderQuotes(cached0, true); }
         }
-        fetch(SERVER + "/api/quotes")
-          .then(function(r){ if (!r.ok) throw new Error("quotes " + r.status); return r.json(); })
-          .then(function(d){
+        fetchWithFailover("/api/quotes")
+          .then(function(res){
+            var d = res.data;
             if (!d || !d.quotes || !d.quotes.length) throw new Error("no quotes");
             try { localStorage.setItem(QUOTES_KEY, JSON.stringify(d)); } catch (e) {}
             renderQuotes(d, false);
+            updateConnectorPanel();
           })
           .catch(function(){
             var cached = loadCachedQuotes();
@@ -936,7 +1012,7 @@
               renderQuotes(cached, true);
               meta.textContent += " Nouvelle tentative automatique dans 60 secondes.";
             } else if (!box.children.length){
-              empty.textContent = "Cours en direct indisponibles pour le moment : le serveur Cloudflare n'a pas répondu. La référence historique du 2 déc. 2026 ci-dessous reste affichée telle quelle.";
+              empty.textContent = "Cours en direct indisponibles pour le moment : ni le serveur principal ni le serveur de secours n'ont répondu. La référence historique du 2 déc. 2026 ci-dessous reste affichée telle quelle.";
               empty.style.display = "";
               meta.textContent = "Nouvelle tentative automatique dans 60 secondes.";
             } else {
@@ -945,6 +1021,7 @@
           });
       }
 
+      updateConnectorPanel();
       checkServer();
       loadQuotes();
       setInterval(loadQuotes, 60000);
