@@ -121,7 +121,7 @@
     opts = opts || {};
     var headers = { 'Content-Type': 'application/json' };
     if (window.FamePin && FamePin.authHeaders) { var a = FamePin.authHeaders(); for (var k in a) headers[k] = a[k]; }
-    var out = await window.Fame.fetchRaw(path, { method: opts.method || 'GET', headers: headers, body: opts.body ? JSON.stringify(opts.body) : undefined, timeoutMs: 15000 });
+    var out = await window.Fame.fetchRaw(path, { method: opts.method || 'GET', headers: headers, body: opts.body ? JSON.stringify(opts.body) : undefined, timeoutMs: opts.timeoutMs || 15000 });
     var data = null; try { data = await out.response.json(); } catch (e) { data = null; }
     if (!out.response.ok) { var err = new Error((data && (data.message || data.error)) || ('HTTP ' + out.response.status)); err.status = out.response.status; err.code = data && data.error; throw err; }
     return data;
@@ -158,7 +158,7 @@
     $('ndax-balance-out').innerHTML = '<table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left">Actif</th><th style="text-align:right">Disponible</th><th style="text-align:right">Valeur</th></tr></thead><tbody>' + rows + '</tbody></table><p class="small muted">Source : ' + esc(b.source || '') + ' · total ' + money(b.total_cad_cents) + '.</p>';
   }
   async function loadBalance() {
-    try { var b = await ndaxCall('/api/ndax/balance'); renderBalance(b); msg('Solde lu sur NDAX.'); }
+    try { var b = await ndaxCall('/api/ndax/balance', { timeoutMs: 60000 }); renderBalance(b); msg('Solde lu sur NDAX.'); }
     catch (e) {
       if (e.code === 'ndax_user_id_missing') msg('UserId NDAX manquant : enregistrez-le une fois ci-dessus (section 2).', true);
       else if (e.code === 'ndax_not_configured') msg('Aucune clé NDAX : enregistrez vos clés (section 1) ou, pour Steve, vérifiez les secrets du serveur.', true);
@@ -186,6 +186,29 @@
     } catch (e) { box.textContent = 'Décisions indisponibles : ' + e.message; }
   }
   function bind(id, fn) { var el = $(id); if (el) el.addEventListener('click', function () { fn().catch(function (e) { msg(e.message || String(e), true); }); }); }
+  /* Confirmation dans la page (deux clics) — remplace le confirm() natif,
+     qui peut être invisible / non validé dans certains navigateurs
+     (ex. navigateur cloud) et bloquer silencieusement l'action.
+     1er clic : arme la confirmation (libellé changé, retour auto après 10 s).
+     2e clic : exécute l'action. */
+  function twoStep(id, confirmText, fn) {
+    var armed = false, timer = null;
+    return async function () {
+      var btn = $(id); if (!btn) return;
+      if (!armed) {
+        armed = true;
+        btn.dataset.origText = btn.textContent;
+        btn.textContent = confirmText;
+        msg('Cliquez à nouveau sur le bouton pour confirmer.');
+        timer = setTimeout(function () { armed = false; if (btn.dataset.origText != null) btn.textContent = btn.dataset.origText; }, 10000);
+        return;
+      }
+      if (timer) { clearTimeout(timer); timer = null; }
+      armed = false;
+      if (btn.dataset.origText != null) btn.textContent = btn.dataset.origText;
+      await fn();
+    };
+  }
   bind('ndax-balance-btn', async function () { await loadBalance(); });
   bind('ndax-matrix-btn', async function () {
     var d = await ndaxCall('/api/ndax/test-matrix');
@@ -228,26 +251,24 @@
     msg('UserId enregistré. Vous pouvez maintenant lire le solde.');
     await loadStatus();
   });
-  bind('ndax-kill-disarm', async function () {
+  bind('ndax-kill-disarm', twoStep('ndax-kill-disarm', 'Confirmer le désarmement', async function () {
     if (!await ensureElevated('Vérifiez vos deux PIN pour désarmer le kill switch (session de test).')) return;
-    if (!confirm('Désarmer le kill switch pour cette session ? Les ordres test (max 5 $) pourront partir.')) return;
     var r = await ndaxCall('/api/ndax/killswitch', { method: 'POST', body: { armed: false } });
     msg('Kill switch désarmé pour cette session de test.');
     await loadStatus();
-  });
+  }));
   bind('ndax-kill-arm', async function () {
     await ndaxCall('/api/ndax/killswitch', { method: 'POST', body: { armed: true } });
     msg('Kill switch réarmé : plus aucun ordre ne peut partir.');
     await loadStatus();
   });
-  bind('ndax-order-btn', async function () {
+  bind('ndax-order-btn', twoStep('ndax-order-btn', 'Confirmer l’ordre test — 5 $', async function () {
     if (!await ensureElevated('Vérifiez vos deux PIN pour placer l’ordre test.')) return;
-    if (!confirm('Placer un ordre test RÉEL de 5 $ (BTC/CAD, au marché, plafond prix × 1,005) ? Argent réel, perte maximale du test 5 $ au total.')) return;
     var r = await ndaxCall('/api/ndax/order', { method: 'POST', body: { symbol: 'BTC/CAD', side: 'buy', amount_cents: 500, order_type: 'market' } });
     $('ndax-order-out').innerHTML = '<p><strong>Ordre envoyé.</strong> Quantité : ' + esc(String(r.quantity)) + ' BTC · prix de référence : ' + money(r.reference_price_cents) + ' · NDAX #' + esc(String(r.ndax_order_id || '')) + ' · statut : ' + esc(r.status) + '.</p>';
     msg('Ordre test placé — voir la section « Ordres réels » ci-dessous.');
     await loadOrders(); await loadStatus();
-  });
+  }));
   bind('ndax-auto-on', async function () {
     if (!await ensureElevated('Vérifiez vos deux PIN pour activer l’auto-action.')) return;
     await ndaxCall('/api/ndax/auto', { method: 'POST', body: { enabled: true } });
@@ -276,10 +297,11 @@
   function $(id) { return document.getElementById(id); }
   function money(cents) { if (cents == null || isNaN(cents)) return '—'; return (cents / 100).toFixed(2) + ' $ CA'; }
   function logged() { return !!(window.FamePin && FamePin.isLoggedIn && FamePin.isLoggedIn()); }
-  async function mcCall(path) {
+  async function mcCall(path, opts) {
+    opts = opts || {};
     var headers = { 'Content-Type': 'application/json' };
     if (window.FamePin && FamePin.authHeaders) { var a = FamePin.authHeaders(); for (var k in a) headers[k] = a[k]; }
-    var out = await window.Fame.fetchRaw(path, { method: 'GET', headers: headers, timeoutMs: 15000 });
+    var out = await window.Fame.fetchRaw(path, { method: 'GET', headers: headers, timeoutMs: opts.timeoutMs || 15000 });
     var data = null; try { data = await out.response.json(); } catch (e) { data = null; }
     if (!out.response.ok) { var err = new Error((data && (data.message || data.error)) || ('HTTP ' + out.response.status)); err.status = out.response.status; err.code = data && data.error; throw err; }
     return data;
@@ -307,7 +329,7 @@
       var er = $('mc-error'); er.hidden = false; er.textContent = 'Statut indisponible : ' + (e && e.message ? e.message : 'erreur inconnue') + '.';
     }
     try {
-      var b = await mcCall('/api/ndax/balance');
+      var b = await mcCall('/api/ndax/balance', { timeoutMs: 60000 });
       if (b.total_cad_cents == null) { $('mc-solde').textContent = 'Solde non lu'; $('mc-solde-note').textContent = 'Aucun montant renvoyé par le serveur.'; }
       else { $('mc-solde').textContent = money(b.total_cad_cents); $('mc-solde-note').textContent = b.fetched_at ? ('Lu le ' + new Date(b.fetched_at).toLocaleString('fr-CA') + '.') : 'Lu par le serveur.'; }
     } catch (e) {
