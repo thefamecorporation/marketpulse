@@ -23,6 +23,25 @@
     if (window.FamePin && FamePin.elevate) { try { await FamePin.elevate(label || 'Vérifiez vos deux PIN pour cette action NDAX.'); return !!(window.FamePin.isElevated && FamePin.isElevated()); } catch (e) { msg('Vérification PIN requise : ' + (e && e.message ? e.message : 'annulée.'), true); return false; } }
     return false;
   }
+  /* Ligne de statut de la boucle autonome (volet 4, porté sur la tête R36).
+     Source de vérité : /api/ndax/status (auto_enabled). Dernier cycle et
+     décision : /api/ndax/decisions?limit=1 (repli) ou /api/ndax/auto-loop
+     (serveur v1.3.35, champs next_cycle_at/last_cycle_at/last_decision).
+     B2 (2026-12-04) : quand le serveur répond autonomous: false, AUCUN
+     « prochain cycle estimé » n'est affiché — la boucle n'est pas branchée
+     côté serveur (message explicite + renvoi vers « Lancer un cycle »).
+     Prochain cycle sans endpoint serveur (ancien serveur, endpoint absent)
+     = estimation locale (dernier cycle + 15 min) — le mot « estimé » est
+     affiché tel quel. La boucle tourne côté serveur toutes les 15 min ;
+     le bouton « Lancer un cycle » (ndax-auto-tick) reste un cycle immédiat
+     manuel qui ne coupe pas la boucle. */
+  var AUTO_LOOP_INTERVAL_MS = 15 * 60 * 1000; /* boucle serveur : 15 min */
+  var autoEnabled = null; /* dernier état connu du serveur (null = inconnu) */
+  function syncAutoToggle() {
+    var btn = $('ndax-auto-toggle'); if (!btn) return;
+    btn.textContent = autoEnabled ? 'Désactiver l’auto-action' : 'Activer l’auto-action';
+    btn.setAttribute('aria-pressed', autoEnabled ? 'true' : 'false');
+  }
   function renderStatus(s) {
     var logged = window.FamePin && FamePin.isLoggedIn && FamePin.isLoggedIn();
     $('ndax-status-value').textContent = !logged ? 'Non connecté' : (s.source === 'none' ? 'Non configuré' : 'Connecté');
@@ -32,6 +51,10 @@
       : 'Aucune clé : saisissez vos clés ci-dessous (clients) — le owner utilise les secrets du serveur.');
     $('ndax-kill-value').textContent = s.kill_armed ? 'Armé' : 'Désarmé (session)';
     $('ndax-auto-state').textContent = 'Auto-action : ' + (s.auto_enabled ? 'activée.' : 'désactivée.') + (s.test_done ? ' Premier ordre test déjà placé.' : ' Premier ordre test pas encore placé.');
+    autoEnabled = !!s.auto_enabled;
+    syncAutoToggle();
+    var rp = $('ndax-risk-profile'); if (rp) rp.value = s.risk_profile || 'prudent';
+    var rm = $('ndax-risk-mode'); if (rm) rm.value = s.risk_mode || 'manuel';
     $('ndax-keys-state').textContent = s.source === 'user_stored'
       ? 'Clés enregistrées — lecture : ' + (s.read_fp || '?') + ' · trading : ' + (s.trade_fp || '?') + ' (empreintes seulement, jamais les clés).'
       : s.source === 'owner_env' ? 'Clés owner actives côté serveur — ce formulaire ne s’applique pas à ce compte.'
@@ -77,7 +100,44 @@
       box.innerHTML = rows ? '<strong>Dernières décisions d’analyse :</strong><ul>' + rows + '</ul>' : 'Aucune décision enregistrée.';
     } catch (e) { box.textContent = 'Décisions indisponibles : ' + e.message; }
   }
+  function fmtTime(iso) { try { return new Date(iso).toLocaleString('fr-CA'); } catch (e) { return ''; } }
+  function fmtClock(iso) { try { return new Date(iso).toLocaleTimeString('fr-CA', { hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } }
+  function renderLoop(loop, last, failed) {
+    var box = $('ndax-auto-loop'); if (!box) return;
+    var enabled = (loop && loop.enabled != null) ? !!loop.enabled : autoEnabled;
+    var head = 'Boucle autonome / Autonomous loop : ' + (enabled ? 'active' : 'inactive') + ' — ';
+    if (failed) { box.textContent = head + 'dernier cycle : indisponible (statut indisponible).'; return; }
+    var lastAt = (loop && loop.last_cycle_at) || (last && last.created_at) || null;
+    var lastSig = (loop && loop.last_decision) ? loop.last_decision : last;
+    var lastTxt = lastAt
+      ? ('dernier cycle : ' + fmtTime(lastAt) + (lastSig ? ' — ' + (lastSig.symbol ? lastSig.symbol + ' : ' : '') + (lastSig.signal || '') + (lastSig.reason ? ' — ' + lastSig.reason : '') + (lastSig.executed ? ' · ordre exécuté' : '') : ''))
+      : 'dernier cycle : aucun cycle enregistré.';
+    var nextTxt;
+    if (!enabled) { nextTxt = 'prochain cycle : — (activez l’auto-action pour démarrer la boucle).'; }
+    else if (loop && loop.autonomous === false) { nextTxt = 'boucle autonome : non branchée côté serveur — utilisez « Lancer un cycle » pour un cycle manuel.'; }
+    else if (loop && loop.next_cycle_at) { nextTxt = 'prochain cycle estimé : ' + fmtClock(loop.next_cycle_at) + ' (toutes les 15 min).'; }
+    else if (lastAt) {
+      var next = new Date(lastAt).getTime() + AUTO_LOOP_INTERVAL_MS;
+      nextTxt = next > Date.now()
+        ? 'prochain cycle estimé : ' + fmtClock(next) + ' (toutes les 15 min).'
+        : 'prochain cycle estimé : imminent (dernier cycle à ' + fmtClock(lastAt) + ', boucle toutes les 15 min).';
+    }
+    else { nextTxt = 'prochain cycle estimé : dans les 15 prochaines minutes (boucle toutes les 15 min).'; }
+    box.textContent = head + nextTxt + ' · ' + lastTxt;
+  }
+  async function loadLoopStatus() {
+    var box = $('ndax-auto-loop'); if (!box) return;
+    try {
+      var loop = await ndaxCall('/api/ndax/auto-loop');
+      renderLoop(loop, null, false); return;
+    } catch (e) { /* endpoint absent sur ce serveur : estimation locale */ }
+    try {
+      var d = await ndaxCall('/api/ndax/decisions?limit=1');
+      renderLoop(null, (d.decisions || [])[0] || null, false);
+    } catch (e2) { renderLoop(null, null, true); }
+  }
   function bind(id, fn) { var el = $(id); if (el) el.addEventListener('click', function () { fn().catch(function (e) { msg(e.message || String(e), true); }); }); }
+  function bindChange(id, fn) { var el = $(id); if (el) el.addEventListener('change', function () { fn().catch(function (e) { msg(e.message || String(e), true); }); }); }
   /* Confirmation dans la page (deux clics) — remplace le confirm() natif,
      qui peut être invisible / non validé dans certains navigateurs
      (ex. navigateur cloud) et bloquer silencieusement l'action.
@@ -112,7 +172,7 @@
   });
   bind('ndax-analyze-btn', async function () {
     var d = await ndaxCall('/api/ndax/analyze', { method: 'POST', body: { symbol: 'BTC/CAD' } });
-    $('ndax-analyze-out').innerHTML = '<p><strong>' + esc(d.signal) + '</strong> — ' + esc(d.reason || '') + '</p><p class="small muted">Prix NDAX : ' + money(d.priceCad == null ? null : Math.round(d.priceCad * 100)) + ' · seuils : repli 24 h ≤ −1 %, retournement 1 h ≥ +0,2 %, ≤ 3 % du plus bas, volatilité &lt; 5 %.</p>';
+    $('ndax-analyze-out').innerHTML = '<p><strong>' + esc(d.signal) + '</strong> — ' + esc(d.reason || '') + '</p><p class="small muted">Prix NDAX : ' + money(d.priceCad == null ? null : Math.round(d.priceCad * 100)) + ' · seuils : repli 24 h ≤ −2 %, retournement 1 h ≥ +0,5 % (avec confirmation), ≤ 3 % du plus bas, volatilité &lt; 5 %.</p>';
     await loadDecisions();
   });
   bind('ndax-keys-save', async function () {
@@ -127,13 +187,12 @@
     msg('Clés enregistrées (chiffrées côté serveur). Lecture : ' + (r.read_fp || '—') + ' · trading : ' + (r.trade_fp || '—') + '.');
     await loadStatus();
   });
-  bind('ndax-keys-delete', async function () {
+  bind('ndax-keys-delete', twoStep('ndax-keys-delete', 'Confirmer l’effacement des clés', async function () {
     if (!await ensureElevated('Vérifiez vos deux PIN pour effacer vos clés NDAX.')) return;
-    if (!confirm('Effacer vos clés NDAX enregistrées ? La connexion sera coupée.')) return;
     await ndaxCall('/api/ndax/keys', { method: 'DELETE' });
     msg('Clés effacées.');
     await loadStatus();
-  });
+  }));
   bind('ndax-userid-save', async function () {
     if (!await ensureElevated('Vérifiez vos deux PIN pour enregistrer votre UserId NDAX.')) return;
     var uid = Number($('ndax-user-id').value), email = $('ndax-login-email').value.trim();
@@ -161,24 +220,40 @@
     msg('Ordre test placé — voir la section « Ordres réels » ci-dessous.');
     await loadOrders(); await loadStatus();
   }));
-  bind('ndax-auto-on', async function () {
-    if (!await ensureElevated('Vérifiez vos deux PIN pour activer l’auto-action.')) return;
-    await ndaxCall('/api/ndax/auto', { method: 'POST', body: { enabled: true } });
-    msg('Auto-action activée : elle n’achète que quand l’analyse dit BUY (critères explicites).');
+  bindChange('ndax-risk-profile', async function () {
+    var v = $('ndax-risk-profile').value;
+    if (!await ensureElevated('Vérifiez vos deux PIN pour changer le profil de risque.')) { await loadStatus(); return; }
+    await ndaxCall('/api/ndax/risk-profile', { method: 'POST', body: { profile: v } });
+    msg('Profil de risque : ' + v + '.');
     await loadStatus();
   });
-  bind('ndax-auto-off', async function () {
-    await ndaxCall('/api/ndax/auto', { method: 'POST', body: { enabled: false } });
-    msg('Auto-action désactivée.');
+  bindChange('ndax-risk-mode', async function () {
+    var v = $('ndax-risk-mode').value;
+    if (!await ensureElevated('Vérifiez vos deux PIN pour changer le mode de risque.')) { await loadStatus(); return; }
+    await ndaxCall('/api/ndax/risk-mode', { method: 'POST', body: { mode: v } });
+    msg('Mode de risque : ' + v + '.');
     await loadStatus();
+  });
+  bind('ndax-auto-toggle', async function () {
+    if (autoEnabled == null) { var s0 = await loadStatus(); if (!s0) return; }
+    var target = !autoEnabled;
+    if (!await ensureElevated(target ? 'Vérifiez vos deux PIN pour activer l’auto-action.' : 'Vérifiez vos deux PIN pour désactiver l’auto-action.')) return;
+    var btn = $('ndax-auto-toggle'); if (btn) btn.disabled = true;
+    try {
+      await ndaxCall('/api/ndax/auto', { method: 'POST', body: { enabled: target } });
+      msg(target
+        ? 'Auto-action activée : elle reste active jusqu’à désactivation manuelle — elle n’achète que quand l’analyse dit BUY (critères explicites).'
+        : 'Auto-action désactivée : la boucle autonome est arrêtée.');
+      await loadStatus(); await loadLoopStatus();
+    } finally { if (btn) btn.disabled = false; }
   });
   bind('ndax-auto-tick', async function () {
     if (!await ensureElevated('Vérifiez vos deux PIN pour lancer un cycle d’auto-action.')) return;
     var r = await ndaxCall('/api/ndax/auto-tick', { method: 'POST', body: {} });
     msg('Cycle terminé : ' + (r.evaluated || 0) + ' symbole(s) évalué(s), ' + (r.buys || 0) + ' achat(s). ' + (r.note || ''));
-    await loadDecisions(); await loadOrders(); await loadStatus();
+    await loadDecisions(); await loadOrders(); await loadStatus(); await loadLoopStatus();
   });
   if (window.FamePin && FamePin.isLoggedIn && FamePin.isLoggedIn()) {
-    loadStatus().then(function () { loadBalance(); loadOrders(); loadDecisions(); });
+    loadStatus().then(function () { loadBalance(); loadOrders(); loadDecisions(); loadLoopStatus(); });
   }
 })();
