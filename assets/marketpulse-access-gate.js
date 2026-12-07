@@ -353,9 +353,23 @@
         }
         var err = (res.data && res.data.error) || "";
         if (err === "session_replaced" || err === "session_revoked" || err === "already_connected") {
-          lsSet(LS_REPLACED, "1"); releaseClaim(); lock("session-replaced"); return "session-replaced";
+          lsSet(LS_REPLACED, "1"); releaseClaim();
+          /* Session rejetee par le serveur : on efface le jeton local avant
+             de verrouiller, sinon la modale n'affiche plus le formulaire
+             de connexion (voir branche 401/404 ci-dessous). */
+          if (pin && pin.isLoggedIn && pin.isLoggedIn() && pin.logout) { try { pin.logout(); } catch (e) {} }
+          lock("session-replaced"); return "session-replaced";
         }
-        if (res.status === 401 || res.status === 404) { var td = trusted(); if (td) { td.clearMirror(); td.noteLocked(); } lock(hadSession() || lsGet(LS_EXPIRED) === "1" ? "session-expired" : "session-invalid"); return "session-invalid"; }
+        if (res.status === 401 || res.status === 404) {
+          var td = trusted(); if (td) { td.clearMirror(); td.noteLocked(); }
+          /* Session rejetee par le serveur : on efface le jeton local avant
+             de verrouiller, sinon la modale n'affiche plus le formulaire
+             de connexion (fame-pin.js cache le panneau compte tant qu'un
+             jeton est present). Le miroir de l'appareil de confiance est
+             deja efface ci-dessus : pas de restauration du jeton. */
+          if (pin && pin.isLoggedIn && pin.isLoggedIn() && pin.logout) { try { pin.logout(); } catch (e) {} }
+          lock(hadSession() || lsGet(LS_EXPIRED) === "1" ? "session-expired" : "session-invalid"); return "session-invalid";
+        }
         lock("server-down"); return "server-down";
       })
       .catch(function () { verifiedOnce = true; lock("server-down"); return "server-down"; });

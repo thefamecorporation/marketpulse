@@ -526,7 +526,13 @@
   function refreshUI() {
     var loggedIn = isLoggedIn();
     if (els.serverNote) els.serverNote.hidden = enabled !== false;
-    if (els.accountPanel) els.accountPanel.hidden = loggedIn || enabled === false;
+    /* La connexion (courriel / mot de passe) et la creation de compte ne
+       dependent pas des PIN : elles restent disponibles meme quand la
+       double verification PIN n'est pas activee cote serveur
+       (enabled === false). Sinon la modale « Connexion requise » du gate
+       n'affiche plus aucun formulaire (que la note serveur). Seuls les
+       panneaux PIN restent conditionnes a la connexion et au serveur. */
+    if (els.accountPanel) els.accountPanel.hidden = loggedIn;
     if (els.formsPanel) els.formsPanel.hidden = !loggedIn;
     if (els.loggedInLine) {
       els.loggedInLine.hidden = !loggedIn;
