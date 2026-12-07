@@ -69,6 +69,8 @@
   "use strict";
   var SERVER = "https://fame-server.thastevefame.workers.dev";
   var APP = "marketpulse";
+  /* Appareil de confiance de Steve (owner) — voir assets/fame-trusted-device.js. */
+  function trusted() { return window.FameTrustedDevice || null; }
   var SESSION_KEEP_MS = 3600000; // 1 heure apres le dernier travail
   var CLAIM_TTL_MS = 90000; // revendication d’onglet fraiche : 90 s
   var CLAIM_HEARTBEAT_MS = 30000;
@@ -141,32 +143,8 @@
     lastActivityWrite = now;
     lsSet(LS_LAST_ACTIVITY, String(now));
   }
-
-  /* ---- appareil de confiance owner (FameOwnerDevice, Steve 2026-12-07) ----
-     Sur l'appareil de confiance enregistre (hash SHA-256 seulement, jamais
-     un identifiant en clair — IMEI / numero de serie illisibles par un
-     navigateur web), la session owner ne subit plus la deconnexion auto
-     1 h ni le refus « 2e connexion ». Les autres utilisateurs gardent
-     les regles inchangees. Le role reste decide par le serveur. */
-  var ownerTrustedSession = false; // role owner verifie + appareil de confiance, cette session
-  function ownerDeviceTrusted() {
-    try { return !!(window.FameOwnerDevice && window.FameOwnerDevice.isOwnerDevice()); } catch (e) { return false; }
-  }
-  /* Appelee par verify() quand le serveur a confirme le role : enregistre
-     l'appareil a la 1re connexion owner, puis met a jour le statut. */
-  function refreshOwnerTrust(role) {
-    try {
-      var od = window.FameOwnerDevice;
-      if (!od) { ownerTrustedSession = false; return; }
-      od.setOwnerSession(role === "owner");
-      if (role === "owner") od.maybeEnroll();
-      ownerTrustedSession = (role === "owner" && od.isTrustedDevice());
-    } catch (e) { ownerTrustedSession = false; }
-  }
-
   function sessionKeptExpired() {
-    /* Appareil de confiance owner : jamais de deconnexion auto 1 h. */
-    if (ownerDeviceTrusted()) return false;
+    if (window.FameTrustedDevice && FameTrustedDevice.isOwnerTrusted()) return false; // appareil de confiance de Steve : pas de déconnexion après 1 h
     var last = readLastActivity();
     return last > 0 && (Date.now() - last) > SESSION_KEEP_MS;
   }
@@ -369,15 +347,15 @@
           /* Session unique : si un autre onglet (meme navigateur) detient
              deja une session fraiche pour ce compte, la plus recente
              gagne — cette connexion est refusee. */
-          refreshOwnerTrust(res.data.role);
-          if (!ownerTrustedSession && foreignFreshClaim(email)) { displaceSelf("already-connected"); return "already-connected"; }
+          if (foreignFreshClaim(email)) { displaceSelf("already-connected"); return "already-connected"; }
+          var td = trusted(); if (td) td.noteVerified(email, res.data.role);
           unlock(); return "open";
         }
         var err = (res.data && res.data.error) || "";
         if (err === "session_replaced" || err === "session_revoked" || err === "already_connected") {
           lsSet(LS_REPLACED, "1"); releaseClaim(); lock("session-replaced"); return "session-replaced";
         }
-        if (res.status === 401 || res.status === 404) { lock(hadSession() || lsGet(LS_EXPIRED) === "1" ? "session-expired" : "session-invalid"); return "session-invalid"; }
+        if (res.status === 401 || res.status === 404) { var td = trusted(); if (td) { td.clearMirror(); td.noteLocked(); } lock(hadSession() || lsGet(LS_EXPIRED) === "1" ? "session-expired" : "session-invalid"); return "session-invalid"; }
         lock("server-down"); return "server-down";
       })
       .catch(function () { verifiedOnce = true; lock("server-down"); return "server-down"; });
@@ -419,6 +397,7 @@
   }
 
   function start() {
+    var td = trusted(); if (td) td.init({ app: APP }); // appareil de confiance : enregistrement + restauration du miroir de session
     buildOverlay(); applyLabels();
     if (pinApi() && pinApi().isLoggedIn) { resumeOrReconnect(); }
     else {
@@ -431,6 +410,8 @@
     }
     document.addEventListener("fame-pin:login", function () { setTimeout(function () { verify(true); }, 300); });
     document.addEventListener("fame-pin:logout", function () {
+      var td = trusted();
+      if (td && td.handleLogoutEvent()) { setTimeout(function () { verify(true); }, 400); return; } // appareil de confiance : la déconnexion est annulée, on revérifie
       releaseClaim();
       if (lsGet(LS_REPLACED) === "1" || lsGet(LS_EXPIRED) === "1") { setTimeout(function () { if (locked) return; lock(lsGet(LS_REPLACED) === "1" ? "session-replaced" : "session-expired"); }, 400); return; }
       clearSessionMarkers();
@@ -447,6 +428,7 @@
       if (locked && reconnectMode) return; // boite manuelle : on attend le clic « Se reconnecter »
       heartbeatClaim();
       if (checkExpiry()) return;
+      if (window.FameTrustedDevice) FameTrustedDevice.maybeRefresh(); // appareil de confiance : rafraîchissement anticipé (404 tant que le backend ne l'offre pas)
       verify(false);
     }, 60000);
     /* Activite = clic, touche, envoi, navigation. Tant qu’il y en a, la
