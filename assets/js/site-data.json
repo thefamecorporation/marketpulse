@@ -1,0 +1,20 @@
+{
+  "id": "marketpulse",
+  "name": "MarketPulse",
+  "category": "application",
+  "url": "https://thefamecorporation.github.io/marketpulse/",
+  "tagline": {
+    "fr": "MarketPulse — Trading papier seulement, NDAX non branchée.",
+    "en": "MarketPulse — Paper trading only, NDAX not connected."
+  },
+  "status": "en ligne",
+  "updatedAt": "2026-12-08T02:40:32Z",
+  "source": "Page en ligne vérifiée 8 déc. 2026 (aucun tarif d'abonnement stable vérifié en direct — prix laissés vides, pas inventés)",
+  "prices": [],
+  "releases": [],
+  "counts": {},
+  "links": {},
+  "generatedAt": "2026-12-08T03:15:00-05:00",
+  "dataPath": "assets/js/site-data.json",
+  "repo": "thefamecorporation/marketpulse"
+}
