@@ -73,6 +73,14 @@
  *    Ce fichier ne touche a aucun code trading (assets/ndax.js,
  *    assets/marketpulse.js) : il ne leve aucun plafond, ne deblocage
  *    rien, ne change aucune limite.
+ * v1.3 (2026-12-08) — accueil sans connexion (Safe Browsing) : quand
+ *    window.MP_DEFER_LOGIN est vrai, la boite ne s'ouvre PLUS
+ *    automatiquement a l'arrivee. La page d'accueil neutre reste
+ *    visible, l'application (#main) reste masquee (classe
+ *    marketpulse-landing) et la boite n'apparait qu'apres le clic sur
+ *    « Se connecter » (MarketPulseGate.openLogin), une fois les
+ *    formulaires injectes. Session active : ouverture normale, sans
+ *    boite, comme avant. Regles inchangees.
  */
 (function () {
   "use strict";
@@ -91,7 +99,7 @@
   var ACTIVITY_THROTTLE_MS = 30000;
   var TAB_ID = "tab-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
   var lastActivityWrite = 0;
-  var locked = true, verifiedOnce = false, overlay = null, pinSection = null, pinPlaceholder = null, reconnectMode = false;
+  var locked = true, verifiedOnce = false, overlay = null, pinSection = null, pinPlaceholder = null, reconnectMode = false, landingMode = false;
 
   /* Phase 0.1 (2026-12-08) — sondage PIN allege : plus de minuteur fixe
      a 60 s vers le Worker (GET /api/pin/status). Onglet visible : la
@@ -307,6 +315,7 @@
       "#mp-access-gate-overlay .mp-gate-links button:hover{color:#fff}" +
       "#mp-access-gate-overlay .mp-gate-secure{text-align:center;color:#8a8a8a;font-size:.78rem;margin:12px 0 0;line-height:1.4}" +
       "body.marketpulse-locked #main,body.marketpulse-locked .statusbar,body.marketpulse-locked #fame-nav-btn,body.marketpulse-locked #fame-nav-panel,body.marketpulse-locked #fame-nav-overlay,body.marketpulse-locked #fame-pin-modal-open{display:none!important}" +
+      "body.marketpulse-landing #main,body.marketpulse-landing .statusbar,body.marketpulse-landing #fame-nav-btn,body.marketpulse-landing #fame-nav-panel,body.marketpulse-landing #fame-nav-overlay,body.marketpulse-landing #fame-pin-modal-open{display:none!important}" +
       "body.marketpulse-locked #mp-access-gate-overlay{pointer-events:auto;opacity:1}";
 
     document.head.appendChild(s);
@@ -459,6 +468,8 @@
 
   function lock(reason) {
     locked = true;
+    landingMode = false;
+    document.body.classList.remove("marketpulse-landing");
     document.body.classList.add("marketpulse-locked");
     setControlsDisabled(true);
     buildOverlay();
@@ -476,6 +487,8 @@
   }
   function unlock() {
     locked = false;
+    landingMode = false;
+    document.body.classList.remove("marketpulse-landing");
     document.body.classList.remove("marketpulse-locked");
     setControlsDisabled(false);
     hideOverlay();
@@ -542,7 +555,7 @@
     lock("session-expired");
   }
   function checkExpiry() {
-    if (locked) return false;
+    if (locked || landingMode) return false;
     if (sessionKeptExpired()) { expireSession(); return true; }
     return false;
   }
@@ -555,6 +568,7 @@
      « Se reconnecter » (ou la connexion dans le formulaire) relance
      la verification. */
   function resumeOrReconnect() {
+    if (landingMode) return;
     var pin = pinApi();
     if (!pin || !pin.isLoggedIn) return;
     if (pin.isLoggedIn()) {
@@ -570,6 +584,10 @@
   function start() {
     var td = trusted(); if (td) td.init({ app: APP }); // appareil de confiance : enregistrement + restauration du miroir de session
     buildOverlay(); applyLabels();
+    if (window.MP_DEFER_LOGIN && !(pinApi() && pinApi().isLoggedIn && pinApi().isLoggedIn())) {
+      landingMode = true;
+      document.body.classList.add("marketpulse-landing");
+    }
     if (pinApi() && pinApi().isLoggedIn) { resumeOrReconnect(); }
     else {
       var tries = 0;
@@ -615,7 +633,7 @@
        deconnexion automatique. En mode verrouille, l’activite ne
        reconnecte jamais toute seule (boite manuelle). */
     function onActivity() {
-      if (locked) return;
+      if (locked || landingMode) return;
       if (checkExpiry()) return;
       touchActivity(false);
       serverCheckOnActivity();
@@ -625,6 +643,16 @@
     document.addEventListener("submit", onActivity, true);
     window.addEventListener("hashchange", onActivity);
   }
+  /* Accueil sans connexion (2026-12-08) : ouverture de la boite
+     seulement apres le clic « Se connecter » (formulaires injectes
+     d'abord par la page). Mode reconnexion si une session a deja
+     existe ici (expiration 1 h). */
+  function openLoginDeferred() {
+    landingMode = false;
+    document.body.classList.remove("marketpulse-landing");
+    lock(hadSession() || lsGet(LS_EXPIRED) === "1" ? "session-expired" : "not-logged-in");
+  }
+  window.MarketPulseGate = { openLogin: openLoginDeferred };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 })();
