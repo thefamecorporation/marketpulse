@@ -1,5 +1,14 @@
 /**
- * OMEGA AI — Assistant intégré v1.0.2
+ * OMEGA AI — Assistant intégré v1.0.3 (8 déc. 2026)
+ * Nouveauté v1.0.3 — Kit2, assistant gratuit :
+ *   « Demander à Kit2 (gratuit) » — quand OMEGA AI ne peut pas aider
+ *   ou quand le serveur ne répond pas 3 fois, la tâche va d'abord à
+ *   Kit2 (l'assistant personnel de Steve, Muse — gratuit), avant
+ *   Steve. Kit2 n'écoute sur aucun port HTTP : la tâche part vers
+ *   POST /api/kit2/tasks (backend, Kit1 — en 404 le 8 déc. 2026)
+ *   et reste sinon dans la boîte d'envoi locale « kit2-outbox-v1 »
+ *   (module kit2-bridge.js v1.0.0). « Parler à un humain » (Steve)
+ *   reste inchangé. Statut « kit2 » = Chez Kit2 (gratuit).
  * Correctif v1.0.2 : "#fame-pin" retiré de gateVisible() — dans
  * Relay (et potentiellement ailleurs) #fame-pin est une section
  * permanente de la page, pas la modale de connexion ; le widget
@@ -21,9 +30,11 @@
  *  - accueil automatique + questions suggérées propres à l'application
  *  - file de tâches locale (localStorage) : chaque demande d'aide
  *    devient une tâche suivie (à faire / en cours / fait / escaladé)
- *  - escalade automatique vers Steve quand OMEGA AI ne peut pas
- *    répondre, quand le serveur ne répond pas 3 fois de suite, ou
- *    quand l'utilisateur clique « Parler à un humain »
+ *  - escalade automatique vers Kit2 (gratuit) quand OMEGA AI ne peut
+ *    pas répondre, quand le serveur ne répond pas 3 fois de suite,
+ *    ou quand l'utilisateur clique « Demander à Kit2 (gratuit) » ;
+ *    escalade vers Steve seulement si Kit2 ne peut pas aider ou si
+ *    l'utilisateur clique « Parler à un humain »
  *  - l'assistant ne peut PAS exécuter d'action serveur (ordre de
  *    trading, paiement, changement de compte, retrait) : il guide,
  *    rédige et prépare l'action ; l'exécution reste côté serveur
@@ -44,7 +55,9 @@
 
   var SERVER = "https://fame-server.thastevefame.workers.dev";
   var ASK_URL = SERVER + "/api/omega/ask";
+  var KIT2_TASKS_URL = SERVER + "/api/kit2/tasks";
   var LS_TASKS = "omega-assistant-tasks-v1";
+  var LS_KIT2_OUTBOX = "kit2-outbox-v1";
   var LS_OPEN = "omega-assistant-opened-v1";
   var MAX_AUTO_FAILURES = 3;
 
@@ -68,10 +81,13 @@
       error: "Le serveur OMEGA AI ne répond pas pour le moment. Ta demande est gardée dans la file et sera escaladée vers Steve si ça persiste.",
       escalateBtn: "Parler à un humain",
       escalated: "Demande escaladée vers Steve (compte créateur). Il sera prévenu. Ta demande reste suivie dans la file des tâches.",
+      kit2Btn: "Demander à Kit2 (gratuit)",
+      kit2Sent: "Demande transmise à Kit2, ton assistant gratuit. Il la traitera et te remettra le résultat — gratuit, sans attendre Steve.",
+      kit2Queued: "Kit2 n'est pas joignable par le serveur pour le moment : ta demande est gardée dans la file Kit2 et lui sera remise dès qu'il se connecte. Gratuit.",
       tasksBtn: "Mes demandes",
       tasksTitle: "File des tâches — auto-gestion",
       noTasks: "Aucune demande pour le moment.",
-      status: { pending: "À faire", doing: "En cours", done: "Fait", escalated: "Escaladé vers Steve" },
+      status: { pending: "À faire", doing: "En cours", done: "Fait", escalated: "Escaladé vers Steve", kit2: "Chez Kit2 (gratuit)" },
       close: "Fermer",
       note: "OMEGA AI guide et prépare les actions, il ne peut pas exécuter d'ordre, de paiement ou de changement de compte côté serveur.",
       suggested: "Questions suggérées",
@@ -87,10 +103,13 @@
       error: "The OMEGA AI server is not answering right now. Your request is kept in the queue and will be escalated to Steve if this continues.",
       escalateBtn: "Talk to a human",
       escalated: "Request escalated to Steve (creator account). He will be notified. Your request stays tracked in the task queue.",
+      kit2Btn: "Ask Kit2 (free)",
+      kit2Sent: "Request sent to Kit2, your free assistant. He will handle it and send you the result — free, without waiting for Steve.",
+      kit2Queued: "Kit2 cannot be reached through the server right now: your request is kept in the Kit2 queue and will be handed to him as soon as he connects. Free.",
       tasksBtn: "My requests",
       tasksTitle: "Task queue — self-management",
       noTasks: "No requests yet.",
-      status: { pending: "To do", doing: "In progress", done: "Done", escalated: "Escalated to Steve" },
+      status: { pending: "To do", doing: "In progress", done: "Done", escalated: "Escalated to Steve", kit2: "With Kit2 (free)" },
       close: "Close",
       note: "OMEGA AI guides and prepares actions; it cannot execute orders, payments or account changes on the server.",
       suggested: "Suggested questions",
@@ -160,7 +179,7 @@
   panel.innerHTML =
     '<div class="omega-assistant-head"><b>' + T.title + " — " + cfg.appName + "</b><span>" + T.subtitle + "</span></div>" +
     '<div class="omega-assistant-body" data-body></div>' +
-    '<div class="omega-assistant-tools"><button type="button" data-tasks>' + T.tasksBtn + '</button><button type="button" data-escalate>' + T.escalateBtn + "</button></div>" +
+    '<div class="omega-assistant-tools"><button type="button" data-tasks>' + T.tasksBtn + '</button><button type="button" data-kit2>' + T.kit2Btn + '</button><button type="button" data-escalate>' + T.escalateBtn + "</button></div>" +
     '<div class="omega-assistant-foot"><input type="text" data-input placeholder="' + T.placeholder + '" /><button type="button" data-send>' + T.send + "</button></div>" +
     '<div class="omega-assistant-note">' + T.note + "</div>";
 
@@ -234,6 +253,43 @@
     addMsg(T.escalated, "sys");
   }
 
+  /* ---------- Kit2, assistant gratuit (v1.0.3) ---------- */
+  /* Kit2 est Muse : aucun appel HTTP direct possible depuis le
+     navigateur. La tâche part vers POST /api/kit2/tasks (backend,
+     Kit1) et reste sinon dans la boîte d'envoi locale kit2-outbox-v1.
+     Voir kit2-bridge.js v1.0.0 et spec-serveur-kit2.md. */
+  function loadKit2Outbox() {
+    try { return JSON.parse(localStorage.getItem(LS_KIT2_OUTBOX) || "[]"); } catch (e) { return []; }
+  }
+  function saveKit2Outbox(list) {
+    try { localStorage.setItem(LS_KIT2_OUTBOX, JSON.stringify(list.slice(0, 50))); } catch (e) {}
+  }
+  function askKit2(task, reason) {
+    if (task) setTaskStatus(task.id, "kit2");
+    var kit2Task = {
+      id: "KIT2-" + Date.now().toString(36).toUpperCase(),
+      question: task ? task.q : "",
+      app: cfg.app, lang: lang, source: "omega-assistant",
+      status: "kit2", created: new Date().toISOString(),
+      reason: reason || "omega-cannot"
+    };
+    return fetch(KIT2_TASKS_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(kit2Task)
+    }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      kit2Task.serverSent = true;
+      addMsg(T.kit2Sent, "sys");
+    }).catch(function () {
+      kit2Task.serverSent = false;
+      var box = loadKit2Outbox();
+      box.unshift(kit2Task);
+      saveKit2Outbox(box);
+      addMsg(T.kit2Queued, "sys");
+    });
+  }
+
   function ask(question, task) {
     setTaskStatus(task.id, "doing");
     var thinking = addMsg(T.thinking, "omega");
@@ -255,7 +311,7 @@
         var answer = (data && data.answer) || "";
         addMsg(answer || T.error, "omega");
         if (/je ne peux pas|je ne suis pas en mesure|escalade|humain/i.test(answer)) {
-          escalate(task, "omega-cannot");
+          askKit2(task, "omega-cannot");
         } else {
           setTaskStatus(task.id, "done");
         }
@@ -264,7 +320,7 @@
         failures++;
         thinking.remove();
         addMsg(T.error, "sys");
-        if (failures >= MAX_AUTO_FAILURES) escalate(task, "server-down");
+        if (failures >= MAX_AUTO_FAILURES) askKit2(task, "server-down");
       });
   }
 
@@ -295,6 +351,11 @@
     var task = list[0] || addTask(lang === "en" ? "Human support requested" : "Soutien humain demandé", "pending");
     escalate(task, "user-request");
   };
+  panel.querySelector("[data-kit2]").onclick = function () {
+    var list = loadTasks();
+    var task = list[0] || addTask(lang === "en" ? "Help requested from Kit2" : "Aide demandée à Kit2", "pending");
+    askKit2(task, "user-request");
+  };
   panel.querySelector("[data-tasks]").onclick = function () {
     renderTasks();
     if (!loadTasks().length) addMsg(T.noTasks, "sys");
@@ -302,7 +363,7 @@
 
   /* API publique : les applications peuvent auto-gérer via OMEGA AI. */
   window.OmegaAssistant = {
-    version: "1.0.2",
+    version: "1.0.3",
     app: cfg.app,
     open: function () { panel.hidden = false; if (!body.children.length) greet(); },
     ask: function (question) {
@@ -316,6 +377,13 @@
       var task = addTask(question, "pending");
       escalate(task, "api");
       return task;
-    }
+    },
+    /* Kit2, assistant gratuit : la tâche va à Kit2 avant Steve. */
+    askKit2: function (question) {
+      var task = addTask(question, "pending");
+      askKit2(task, "api");
+      return task;
+    },
+    kit2Outbox: loadKit2Outbox
   };
 })();
