@@ -92,6 +92,32 @@
   var TAB_ID = "tab-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
   var lastActivityWrite = 0;
   var locked = true, verifiedOnce = false, overlay = null, pinSection = null, pinPlaceholder = null, reconnectMode = false;
+
+  /* Phase 0.1 (2026-12-08) — sondage PIN allege : plus de minuteur fixe
+     a 60 s vers le Worker (GET /api/pin/status). Onglet visible : la
+     verification serveur part sur activite seulement (au plus 1x / 5 min).
+     Onglet masque : 1 verification / 5 min. Trafic Worker divise par 5.
+     Le battement du verrou local (localStorage, 0 requete Worker) garde
+     son rythme : il ne depend pas du sondage. */
+  var VERIFY_IDLE_MS = 5 * 60 * 1000;       // 5 min : onglet inactif
+  var VERIFY_ACTIVE_MIN_MS = 5 * 60 * 1000; // 5 min : delai minimal entre 2 verifications sur activite
+  var lastServerVerifyAt = 0;               // horodatage de la derniere verification serveur
+
+  function periodicServerCheck() {
+    if (!verifiedOnce) return;
+    if (locked && reconnectMode) return; // boite manuelle : on attend le clic « Se reconnecter »
+    if (checkExpiry()) return;
+    if (window.FameTrustedDevice) FameTrustedDevice.maybeRefresh(); // appareil de confiance : rafraîchissement anticipé (404 tant que le backend ne l'offre pas)
+    lastServerVerifyAt = Date.now();
+    verify(false);
+  }
+
+  function serverCheckOnActivity() {
+    if (document.hidden || !verifiedOnce) return;
+    var now = Date.now();
+    if (now - lastServerVerifyAt < VERIFY_ACTIVE_MIN_MS) return;
+    periodicServerCheck();
+  }
   var bc = null;
   try { if ("BroadcastChannel" in window) bc = new BroadcastChannel("marketpulse-session-v1"); } catch (e) { bc = null; }
 
@@ -566,15 +592,23 @@
       if (document.hidden || !verifiedOnce) return;
       if (locked && reconnectMode) return; // boite manuelle : on attend le clic « Se reconnecter »
       if (checkExpiry()) return;
-      verify(false);
+      lastServerVerifyAt = Date.now(); verify(false);
     });
+        /* Phase 0.1 (2026-12-08) — sondage PIN allege : le minuteur fixe
+       a 60 s est remplace. Onglet visible : la verification serveur
+       part sur activite seulement (serverCheckOnActivity, au plus
+       1x / 5 min). Onglet masque : 1 verification / 5 min. */
+    setInterval(function () {
+      if (!document.hidden) return; // onglet visible : l'activite pilote la verification
+      periodicServerCheck();
+    }, VERIFY_IDLE_MS);
+
+    /* Battement du verrou local seul (localStorage, 0 requete Worker) :
+       rythme inchange (60 s) — la session unique ne depend pas du sondage. */
     setInterval(function () {
       if (!verifiedOnce) return;
       if (locked && reconnectMode) return; // boite manuelle : on attend le clic « Se reconnecter »
       heartbeatClaim();
-      if (checkExpiry()) return;
-      if (window.FameTrustedDevice) FameTrustedDevice.maybeRefresh(); // appareil de confiance : rafraîchissement anticipé (404 tant que le backend ne l'offre pas)
-      verify(false);
     }, 60000);
     /* Activite = clic, touche, envoi, navigation. Tant qu’il y en a, la
        session reste active sans limite ; 1 h sans aucune activite ->
@@ -584,6 +618,7 @@
       if (locked) return;
       if (checkExpiry()) return;
       touchActivity(false);
+      serverCheckOnActivity();
     }
     document.addEventListener("pointerdown", onActivity);
     document.addEventListener("keydown", onActivity);
