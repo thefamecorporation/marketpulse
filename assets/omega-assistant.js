@@ -1,5 +1,11 @@
 /**
- * OMEGA AI — Assistant intégré v1.0.0
+ * OMEGA AI — Assistant intégré v1.0.2
+ * Correctif v1.0.2 : "#fame-pin" retiré de gateVisible() — dans
+ * Relay (et potentiellement ailleurs) #fame-pin est une section
+ * permanente de la page, pas la modale de connexion ; le widget
+ * restait caché même après connexion. La détection repose
+ * désormais uniquement sur les modales de connexion
+ * (#fame-login-modal-overlay, #zeta-login-modal-overlay, etc.).
  * ---------------------------------------------------------------
  * Assistant, service client et soutien technique d'OMEGA AI,
  * intégré dans chaque application de l'écosystème Fame Software.
@@ -193,7 +199,7 @@
   /* Se cacher tant que le gate de connexion est affiché : l'assistant
      ne sert qu'aux utilisateurs connectés, comme le reste de l'app. */
   function gateVisible() {
-    var sels = ["#fame-login-modal-overlay", ".omega-access-gate", "[data-gate]", "#fame-pin"];
+    var sels = ["#fame-login-modal-overlay", "#zeta-login-modal-overlay", ".omega-access-gate", "[data-gate]"];
     return sels.some(function (s) {
       var el = document.querySelector(s);
       return el && el.offsetParent !== null && getComputedStyle(el).display !== "none";
@@ -296,7 +302,7 @@
 
   /* API publique : les applications peuvent auto-gérer via OMEGA AI. */
   window.OmegaAssistant = {
-    version: "1.0.0",
+    version: "1.0.2",
     app: cfg.app,
     open: function () { panel.hidden = false; if (!body.children.length) greet(); },
     ask: function (question) {
