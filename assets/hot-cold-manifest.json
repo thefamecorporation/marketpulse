@@ -1,0 +1,711 @@
+{
+  "site": "MarketPulse",
+  "repo": "thefamecorporation/marketpulse",
+  "head": "ae5aa25685e644b694950eab0cad5e7aba151f7b",
+  "generated": "2026-12-08",
+  "version": "1.0.0",
+  "regle": "chaud = Pages/R2 (affiche, compresse, dedup) ; froid = Drive (originaux, archives ZIP, sauvegardes)",
+  "totals": {
+    "hot": {
+      "files": 24,
+      "bytes": 621539
+    },
+    "cold": {
+      "files": 0,
+      "bytes": 0
+    },
+    "duplicates": 13,
+    "wasteBytes": 183660
+  },
+  "hot": [
+    {
+      "path": "assets/og-partage-bilingue.jpg",
+      "sha": "66bcf2cabea8056b920af744e4001492ddb25eb2",
+      "size": 80102,
+      "kind": "media",
+      "url": "https://thefamecorporation.github.io/marketpulse/assets/og-partage-bilingue.jpg"
+    },
+    {
+      "path": "assets/logos/icon-512/marketpulse-512.png",
+      "sha": "15b151f9fb058f99ffd78477542ddfc660eb1e47",
+      "size": 73273,
+      "kind": "media",
+      "url": "https://thefamecorporation.github.io/marketpulse/assets/logos/icon-512/marketpulse-512.png"
+    },
+    {
+      "path": "index.html",
+      "sha": "f78bc67505611399f8737f6c35967fcfcc6a665b",
+      "size": 72807,
+      "kind": "page",
+      "url": "https://thefamecorporation.github.io/marketpulse/index.html"
+    },
+    {
+      "path": "assets/fame-pin.js",
+      "sha": "6f5fe554e090dce4fe96686f755e61f13eff240e",
+      "size": 57809,
+      "kind": "code",
+      "url": "https://thefamecorporation.github.io/marketpulse/assets/fame-pin.js"
+    },
+    {
+      "path": "assets/marketpulse-access-gate.js",
+      "sha": "de6ae402f5deb5167f6a5028adff96b087d2cae1",
+      "size": 44002,
+      "kind": "code",
+      "url": "https://thefamecorporation.github.io/marketpulse/assets/marketpulse-access-gate.js"
+    },
+    {
+      "path": "assets/js/fame-compression.js",
+      "sha": "c290624dfa3c7295e6377dff2ec7c27064571d98",
+      "size": 38986,
+      "kind": "code",
+      "url": "https://thefamecorporation.github.io/marketpulse/assets/js/fame-compression.js"
+    },
+    {
+      "path": "assets/js/fame-crypto-e2e.js",
+      "sha": "2d4ddcec8024ecc2d425c0499cf2080593811f95",
+      "size": 28060,
+      "kind": "code",
+      "url": "https://thefamecorporation.github.io/marketpulse/assets/js/fame-crypto-e2e.js"
+    },
+    {
+      "path": "assets/marketpulse.js",
+      "sha": "d1e35f04321b09df80d6b03588cb4cd7cad1101b",
+      "size": 26454,
+      "kind": "code",
+      "url": "https://thefamecorporation.github.io/marketpulse/assets/marketpulse.js"
+    },
+    {
+      "path": "assets/omega-assistant.js",
+      "sha": "0b9c645b15c106558cf19b6114c4cbfbace54c8a",
+      "size": 20373,
+      "kind": "code",
+      "url": "https://thefamecorporation.github.io/marketpulse/assets/omega-assistant.js"
+    },
+    {
+      "path": "assets/fame-trusted-device.js",
+      "sha": "b1b0e2c34479fd0e8582a639980b7bbaf62ef164",
+      "size": 20361,
+      "kind": "code",
+      "url": "https://thefamecorporation.github.io/marketpulse/assets/fame-trusted-device.js"
+    },
+    {
+      "path": "assets/js/fame-privacy-lockdown.js",
+      "sha": "0570e7908becc946da6ebbb01229166633017d52",
+      "size": 19506,
+      "kind": "code",
+      "url": "https://thefamecorporation.github.io/marketpulse/assets/js/fame-privacy-lockdown.js"
+    },
+    {
+      "path": "assets/ndax.js",
+      "sha": "9a780796d37511f6fef39a9426491953fb9e27b8",
+      "size": 19455,
+      "kind": "code",
+      "url": "https://thefamecorporation.github.io/marketpulse/assets/ndax.js"
+    },
+    {
+      "path": "assets/js/fame-visitors.js",
+      "sha": "ab542c614ca1bcd2a2ebf739456eb5a8fc8b269e",
+      "size": 17859,
+      "kind": "code",
+      "url": "https://thefamecorporation.github.io/marketpulse/assets/js/fame-visitors.js"
+    },
+    {
+      "path": "assets/js/fame-version.js",
+      "sha": "b11522abf45160e53d2388b74e1823da33ff91bf",
+      "size": 16615,
+      "kind": "code",
+      "url": "https://thefamecorporation.github.io/marketpulse/assets/js/fame-version.js"
+    },
+    {
+      "path": "assets/marketpulse-auth-forms.js",
+      "sha": "6056ce4cf3a85f1dbdde0b5a22dcc47841dba123",
+      "size": 15700,
+      "kind": "code",
+      "url": "https://thefamecorporation.github.io/marketpulse/assets/marketpulse-auth-forms.js"
+    },
+    {
+      "path": "assets/js/fame-ultra-nano-store.js",
+      "sha": "4c31d92fca1e0c0ee8a33541805329e03eea4287",
+      "size": 14320,
+      "kind": "code",
+      "url": "https://thefamecorporation.github.io/marketpulse/assets/js/fame-ultra-nano-store.js"
+    },
+    {
+      "path": "assets/js/fame-portails-applications.js",
+      "sha": "ea771df2d5912cf838f658eb6d2abfbaf7735e53",
+      "size": 11216,
+      "kind": "code",
+      "url": "https://thefamecorporation.github.io/marketpulse/assets/js/fame-portails-applications.js"
+    },
+    {
+      "path": "assets/js/fame-assistant-gratuit.js",
+      "sha": "b0d362d05668dac7112623ce707bd439a1f3a52c",
+      "size": 10850,
+      "kind": "code",
+      "url": "https://thefamecorporation.github.io/marketpulse/assets/js/fame-assistant-gratuit.js"
+    },
+    {
+      "path": "assets/fame-owner-device.js",
+      "sha": "bc941d1bbdc78bb0e41df87fab8b1f0d89b1de22",
+      "size": 10689,
+      "kind": "code",
+      "url": "https://thefamecorporation.github.io/marketpulse/assets/fame-owner-device.js"
+    },
+    {
+      "path": "assets/fame-cache.js",
+      "sha": "affd40fb471d4a032013bc371ae05d4d3c4e3e6d",
+      "size": 9711,
+      "kind": "code",
+      "url": "https://thefamecorporation.github.io/marketpulse/assets/fame-cache.js"
+    },
+    {
+      "path": "docs/session-persistante-owner.md",
+      "sha": "3be0a30cf9c08ceb2cf497fcd0c5cfaa2ca13567",
+      "size": 8125,
+      "kind": "autre",
+      "url": "https://thefamecorporation.github.io/marketpulse/docs/session-persistante-owner.md"
+    },
+    {
+      "path": "assets/fame-core.js",
+      "sha": "c9eb641fae3c6708728b07ab3fdb7e600440d185",
+      "size": 4555,
+      "kind": "code",
+      "url": "https://thefamecorporation.github.io/marketpulse/assets/fame-core.js"
+    },
+    {
+      "path": "assets/js/site-data.json",
+      "sha": "dc279e145a50767d5b613d6882569ad60fec7461",
+      "size": 711,
+      "kind": "donnees",
+      "url": "https://thefamecorporation.github.io/marketpulse/assets/js/site-data.json"
+    },
+    {
+      "path": "README.md",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "kind": "autre",
+      "url": "https://thefamecorporation.github.io/marketpulse/README.md"
+    }
+  ],
+  "cold": [],
+  "duplicates": [
+    {
+      "sha": "c290624dfa3c7295e6377dff2ec7c27064571d98",
+      "size": 38986,
+      "keep": {
+        "site": "Bunkers OS Zeta",
+        "path": "assets/js/fame-compression.js"
+      },
+      "remove": [
+        {
+          "site": "Relay",
+          "path": "assets/js/fame-compression.js"
+        },
+        {
+          "site": "MarketPulse",
+          "path": "assets/js/fame-compression.js"
+        },
+        {
+          "site": "Business Ultimum",
+          "path": "assets/js/fame-compression.js"
+        },
+        {
+          "site": "WB1",
+          "path": "assets/js/fame-compression.js"
+        },
+        {
+          "site": "Fame Software",
+          "path": "assets/js/fame-compression.js"
+        },
+        {
+          "site": "The Fame Corporation",
+          "path": "assets/js/fame-compression.js"
+        },
+        {
+          "site": "R3R Production",
+          "path": "assets/js/fame-compression.js"
+        }
+      ]
+    },
+    {
+      "sha": "ab542c614ca1bcd2a2ebf739456eb5a8fc8b269e",
+      "size": 17859,
+      "keep": {
+        "site": "Bunkers OS Zeta",
+        "path": "assets/js/fame-visitors.js"
+      },
+      "remove": [
+        {
+          "site": "OMEGA AI",
+          "path": "assets/js/fame-visitors.js"
+        },
+        {
+          "site": "XchanGe",
+          "path": "assets/js/fame-visitors.js"
+        },
+        {
+          "site": "Relay",
+          "path": "assets/js/fame-visitors.js"
+        },
+        {
+          "site": "MarketPulse",
+          "path": "assets/js/fame-visitors.js"
+        },
+        {
+          "site": "Business Ultimum",
+          "path": "assets/js/fame-visitors.js"
+        },
+        {
+          "site": "WB1",
+          "path": "assets/js/fame-visitors.js"
+        },
+        {
+          "site": "Fame Software",
+          "path": "assets/js/fame-visitors.js"
+        },
+        {
+          "site": "The Fame Corporation",
+          "path": "assets/js/fame-visitors.js"
+        },
+        {
+          "site": "R3R Production",
+          "path": "assets/js/fame-visitors.js"
+        }
+      ]
+    },
+    {
+      "sha": "b11522abf45160e53d2388b74e1823da33ff91bf",
+      "size": 16615,
+      "keep": {
+        "site": "Bunkers OS Zeta",
+        "path": "assets/js/fame-version.js"
+      },
+      "remove": [
+        {
+          "site": "OMEGA AI",
+          "path": "assets/js/fame-version.js"
+        },
+        {
+          "site": "Relay",
+          "path": "assets/js/fame-version.js"
+        },
+        {
+          "site": "MarketPulse",
+          "path": "assets/js/fame-version.js"
+        },
+        {
+          "site": "Business Ultimum",
+          "path": "assets/js/fame-version.js"
+        },
+        {
+          "site": "WB1",
+          "path": "assets/js/fame-version.js"
+        },
+        {
+          "site": "Fame Software",
+          "path": "assets/js/fame-version.js"
+        },
+        {
+          "site": "The Fame Corporation",
+          "path": "assets/js/fame-version.js"
+        },
+        {
+          "site": "R3R Production",
+          "path": "assets/js/fame-version.js"
+        }
+      ]
+    },
+    {
+      "sha": "4c31d92fca1e0c0ee8a33541805329e03eea4287",
+      "size": 14320,
+      "keep": {
+        "site": "Bunkers OS Zeta",
+        "path": "assets/js/fame-ultra-nano-store.js"
+      },
+      "remove": [
+        {
+          "site": "OMEGA AI",
+          "path": "assets/js/fame-ultra-nano-store.js"
+        },
+        {
+          "site": "XchanGe",
+          "path": "assets/js/fame-ultra-nano-store.js"
+        },
+        {
+          "site": "Relay",
+          "path": "assets/js/fame-ultra-nano-store.js"
+        },
+        {
+          "site": "MarketPulse",
+          "path": "assets/js/fame-ultra-nano-store.js"
+        },
+        {
+          "site": "Business Ultimum",
+          "path": "assets/js/fame-ultra-nano-store.js"
+        },
+        {
+          "site": "WB1",
+          "path": "assets/js/fame-ultra-nano-store.js"
+        },
+        {
+          "site": "Fame Software",
+          "path": "assets/js/fame-ultra-nano-store.js"
+        },
+        {
+          "site": "The Fame Corporation",
+          "path": "assets/js/fame-ultra-nano-store.js"
+        },
+        {
+          "site": "R3R Production",
+          "path": "assets/js/fame-ultra-nano-store.js"
+        }
+      ]
+    },
+    {
+      "sha": "b0d362d05668dac7112623ce707bd439a1f3a52c",
+      "size": 10850,
+      "keep": {
+        "site": "Bunkers OS Zeta",
+        "path": "assets/js/fame-assistant-gratuit.js"
+      },
+      "remove": [
+        {
+          "site": "OMEGA AI",
+          "path": "assets/js/fame-assistant-gratuit.js"
+        },
+        {
+          "site": "OMEGA AI",
+          "path": "assets/js/fame-autogestion/assistants-gratuits.js"
+        },
+        {
+          "site": "XchanGe",
+          "path": "assets/js/fame-assistant-gratuit.js"
+        },
+        {
+          "site": "XchanGe",
+          "path": "assets/js/fame-autogestion/assistants-gratuits.js"
+        },
+        {
+          "site": "Relay",
+          "path": "assets/js/fame-assistant-gratuit.js"
+        },
+        {
+          "site": "MarketPulse",
+          "path": "assets/js/fame-assistant-gratuit.js"
+        },
+        {
+          "site": "Business Ultimum",
+          "path": "assets/js/fame-assistant-gratuit.js"
+        },
+        {
+          "site": "WB1",
+          "path": "assets/js/fame-assistant-gratuit.js"
+        },
+        {
+          "site": "Fame Software",
+          "path": "assets/js/fame-assistant-gratuit.js"
+        },
+        {
+          "site": "The Fame Corporation",
+          "path": "assets/js/fame-assistant-gratuit.js"
+        },
+        {
+          "site": "R3R Production",
+          "path": "assets/js/fame-assistant-gratuit.js"
+        }
+      ]
+    },
+    {
+      "sha": "0b9c645b15c106558cf19b6114c4cbfbace54c8a",
+      "size": 20373,
+      "keep": {
+        "site": "Bunkers OS Zeta",
+        "path": "assets/omega-assistant.js"
+      },
+      "remove": [
+        {
+          "site": "XchanGe",
+          "path": "assets/js/omega-assistant.js"
+        },
+        {
+          "site": "Relay",
+          "path": "assets/omega-assistant.js"
+        },
+        {
+          "site": "MarketPulse",
+          "path": "assets/omega-assistant.js"
+        },
+        {
+          "site": "Business Ultimum",
+          "path": "assets/omega-assistant.js"
+        },
+        {
+          "site": "WB1",
+          "path": "assets/omega-assistant.js"
+        }
+      ]
+    },
+    {
+      "sha": "b1b0e2c34479fd0e8582a639980b7bbaf62ef164",
+      "size": 20361,
+      "keep": {
+        "site": "Bunkers OS Zeta",
+        "path": "assets/fame-trusted-device.js"
+      },
+      "remove": [
+        {
+          "site": "OMEGA AI",
+          "path": "assets/fame-trusted-device.js"
+        },
+        {
+          "site": "Relay",
+          "path": "assets/fame-trusted-device.js"
+        },
+        {
+          "site": "MarketPulse",
+          "path": "assets/fame-trusted-device.js"
+        },
+        {
+          "site": "Business Ultimum",
+          "path": "assets/fame-trusted-device.js"
+        },
+        {
+          "site": "WB1",
+          "path": "assets/fame-trusted-device.js"
+        }
+      ]
+    },
+    {
+      "sha": "ea771df2d5912cf838f658eb6d2abfbaf7735e53",
+      "size": 11216,
+      "keep": {
+        "site": "Bunkers OS Zeta",
+        "path": "assets/js/fame-portails-applications.js"
+      },
+      "remove": [
+        {
+          "site": "OMEGA AI",
+          "path": "assets/js/fame-portails-applications.js"
+        },
+        {
+          "site": "XchanGe",
+          "path": "assets/js/fame-portails-applications.js"
+        },
+        {
+          "site": "Relay",
+          "path": "assets/js/fame-portails-applications.js"
+        },
+        {
+          "site": "MarketPulse",
+          "path": "assets/js/fame-portails-applications.js"
+        },
+        {
+          "site": "Business Ultimum",
+          "path": "assets/js/fame-portails-applications.js"
+        },
+        {
+          "site": "WB1",
+          "path": "assets/js/fame-portails-applications.js"
+        },
+        {
+          "site": "Fame Software",
+          "path": "assets/js/fame-portails-applications.js"
+        },
+        {
+          "site": "The Fame Corporation",
+          "path": "assets/js/fame-portails-applications.js"
+        },
+        {
+          "site": "R3R Production",
+          "path": "assets/js/fame-portails-applications.js"
+        }
+      ]
+    },
+    {
+      "sha": "affd40fb471d4a032013bc371ae05d4d3c4e3e6d",
+      "size": 9711,
+      "keep": {
+        "site": "Bunkers OS Zeta",
+        "path": "assets/fame-cache.js"
+      },
+      "remove": [
+        {
+          "site": "OMEGA AI",
+          "path": "assets/fame-cache.js"
+        },
+        {
+          "site": "XchanGe",
+          "path": "assets/js/fame-cache.js"
+        },
+        {
+          "site": "Relay",
+          "path": "assets/fame-cache.js"
+        },
+        {
+          "site": "MarketPulse",
+          "path": "assets/fame-cache.js"
+        },
+        {
+          "site": "Business Ultimum",
+          "path": "assets/fame-cache.js"
+        },
+        {
+          "site": "WB1",
+          "path": "assets/fame-cache.js"
+        },
+        {
+          "site": "Fame Software",
+          "path": "assets/fame-cache.js"
+        },
+        {
+          "site": "The Fame Corporation",
+          "path": "assets/fame-cache.js"
+        },
+        {
+          "site": "R3R Production",
+          "path": "assets/fame-cache.js"
+        }
+      ]
+    },
+    {
+      "sha": "bc941d1bbdc78bb0e41df87fab8b1f0d89b1de22",
+      "size": 10689,
+      "keep": {
+        "site": "Bunkers OS Zeta",
+        "path": "assets/fame-owner-device.js"
+      },
+      "remove": [
+        {
+          "site": "OMEGA AI",
+          "path": "assets/fame-owner-device.js"
+        },
+        {
+          "site": "Relay",
+          "path": "assets/fame-owner-device.js"
+        },
+        {
+          "site": "MarketPulse",
+          "path": "assets/fame-owner-device.js"
+        },
+        {
+          "site": "Business Ultimum",
+          "path": "assets/fame-owner-device.js"
+        },
+        {
+          "site": "WB1",
+          "path": "assets/fame-owner-device.js"
+        }
+      ]
+    },
+    {
+      "sha": "3be0a30cf9c08ceb2cf497fcd0c5cfaa2ca13567",
+      "size": 8125,
+      "keep": {
+        "site": "Bunkers OS Zeta",
+        "path": "docs/session-persistante-owner.md"
+      },
+      "remove": [
+        {
+          "site": "OMEGA AI",
+          "path": "docs/session-persistante-owner.md"
+        },
+        {
+          "site": "Relay",
+          "path": "docs/session-persistante-owner.md"
+        },
+        {
+          "site": "MarketPulse",
+          "path": "docs/session-persistante-owner.md"
+        },
+        {
+          "site": "Business Ultimum",
+          "path": "docs/session-persistante-owner.md"
+        },
+        {
+          "site": "WB1",
+          "path": "docs/session-persistante-owner.md"
+        }
+      ]
+    },
+    {
+      "sha": "c9eb641fae3c6708728b07ab3fdb7e600440d185",
+      "size": 4555,
+      "keep": {
+        "site": "Bunkers OS Zeta",
+        "path": "assets/fame-core.js"
+      },
+      "remove": [
+        {
+          "site": "OMEGA AI",
+          "path": "assets/fame-core.js"
+        },
+        {
+          "site": "MarketPulse",
+          "path": "assets/fame-core.js"
+        },
+        {
+          "site": "Business Ultimum",
+          "path": "assets/fame-core.js"
+        },
+        {
+          "site": "WB1",
+          "path": "assets/fame-core.js"
+        },
+        {
+          "site": "Steve Fame",
+          "path": "assets/fame-core.js"
+        },
+        {
+          "site": "Chikas",
+          "path": "assets/fame-core.js"
+        },
+        {
+          "site": "F.T.N.",
+          "path": "assets/fame-core.js"
+        }
+      ]
+    },
+    {
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "keep": {
+        "site": "Bunkers OS Zeta",
+        "path": "README.md"
+      },
+      "remove": [
+        {
+          "site": "OMEGA AI",
+          "path": "README.md"
+        },
+        {
+          "site": "Relay",
+          "path": "README.md"
+        },
+        {
+          "site": "MarketPulse",
+          "path": "README.md"
+        },
+        {
+          "site": "Business Ultimum",
+          "path": "README.md"
+        },
+        {
+          "site": "WB1",
+          "path": "README.md"
+        },
+        {
+          "site": "Fame Software",
+          "path": "README.md"
+        },
+        {
+          "site": "The Fame Corporation",
+          "path": "README.md"
+        },
+        {
+          "site": "R3R Production",
+          "path": "README.md"
+        }
+      ]
+    }
+  ]
+}
