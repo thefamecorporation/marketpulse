@@ -509,8 +509,17 @@
     }
     var email = (pin.getEmail && pin.getEmail()) || "";
     var headers = (pin.authHeaders && pin.authHeaders()) || {};
-    return fetch(SERVER + "/api/pin/status?email=" + encodeURIComponent(email), { headers: headers })
-      .then(function (r) { return r.json().catch(function () { return null; }).then(function (d) { return { ok: r.ok, status: r.status, data: d }; }); })
+    /* Cache client v1.0.0 (fame-cache.js, 8 déc. 2026) : le statut PIN est
+       mis en cache 10 min et les appels simultanés sont dédupliqués — le
+       gate et FamePin partagent la même vérification au lieu d'en faire
+       deux. Les vérifications manuelles (openIfLocked) forcent une
+       lecture fraîche ; les vérifications périodiques utilisent le cache.
+       Sans fame-cache.js, repli sur l'appel direct (comportement d'avant). */
+    var pinStatusPromise = (window.FameCache && FameCache.getPinStatus)
+      ? FameCache.getPinStatus(email, headers, openIfLocked)
+      : fetch(SERVER + "/api/pin/status?email=" + encodeURIComponent(email), { headers: headers })
+          .then(function (r) { return r.json().catch(function () { return null; }).then(function (d) { return { ok: r.ok, status: r.status, data: d }; }); });
+    return pinStatusPromise
       .then(function (res) {
         verifiedOnce = true;
         if (res.ok && res.data && typeof res.data.role === "string") {

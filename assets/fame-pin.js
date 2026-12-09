@@ -819,7 +819,15 @@
   function refreshStatus() {
     var email = getEmail();
     if (!email || !isLoggedIn()) return;
-    apiJSON("/api/pin/status?email=" + encodeURIComponent(email), { method: "GET" })
+    /* Cache client v1.0.0 (fame-cache.js) : statut PIN partagé avec le gate
+       (TTL 10 min, déduplication) — une seule vérification au lieu de deux
+       à la connexion. Sans fame-cache.js, appel direct (bascule comprise). */
+    ((window.FameCache && FameCache.getPinStatus)
+      ? FameCache.getPinStatus(email, authHeaders(), false, function () {
+          return apiJSON("/api/pin/status?email=" + encodeURIComponent(email), { method: "GET" })
+            .then(function (r) { return { ok: r.ok, status: r.status, data: r.data }; });
+        })
+      : apiJSON("/api/pin/status?email=" + encodeURIComponent(email), { method: "GET" }))
       .then(function (res) {
         if (!res.ok || !res.data) {
           if (res.status === 401) { logoutLocal(); pinSet = false; refreshUI(); setStatus(t("loginFail"), true); }
@@ -870,7 +878,15 @@
   /* ---------- disponibilité serveur (sonde /api/health) ---------- */
   function probeServer() {
     setStatus(t("checking"));
-    apiJSON("/api/health", { method: "GET" })
+    /* Cache client v1.0.0 (fame-cache.js) : /api/health partagé avec les
+       autres modules (panneaux, XchanGe) — TTL 10 min. Sans fame-cache.js,
+       appel direct. */
+    ((window.FameCache && FameCache.get)
+      ? FameCache.get("server-status:/api/health", function () {
+          return apiJSON("/api/health", { method: "GET" })
+            .then(function (r) { return { ok: r.ok, status: r.status, data: r.data }; });
+        }, FameCache.TTL_STATUS_MS)
+      : apiJSON("/api/health", { method: "GET" }))
       .then(function (res) {
         if (res.ok && res.data && res.data.pin_enabled === true) {
           enabled = true;
