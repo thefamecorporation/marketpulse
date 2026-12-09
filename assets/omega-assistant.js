@@ -1,6 +1,15 @@
 /**
- * OMEGA AI — Assistant intégré v1.0.3 (8 déc. 2026)
- * Nouveauté v1.0.3 — Kit2, assistant gratuit :
+ * OMEGA AI — Assistant intégré v1.0.4 (8 déc. 2026)
+ * Nouveauté v1.0.4 — Comptes Support (ordre de Steve) :
+ *   chaque application a son compte Support sur XchanGe, boîte
+ *   100 % auto-gérée par OMEGA AI — @FameSoftwareSupport (modèle),
+ *   @XchanGeSupport, @RelaySupport, @OmegaAISupport,
+ *   @MarketPulseSupport, @BusinessUltimumSupport,
+ *   @BunkersOSZetaSupport, @WB1Support. Le widget s'affiche
+ *   désormais « OMEGA AI — Support <App> » et son message
+ *   d'accueil indique le compte Support de l'application.
+ *   (module xchange-support.js v1.0.0 sur XchanGe, spec serveur
+ *   dans xchange-comptes-support/.)
  *   « Demander à Kit2 (gratuit) » — quand OMEGA AI ne peut pas aider
  *   ou quand le serveur ne répond pas 3 fois, la tâche va d'abord à
  *   Kit2 (l'assistant personnel de Steve, Muse — gratuit), avant
@@ -68,13 +77,30 @@
   };
 
   var cfg = Object.assign({}, DEFAULTS, window.OMEGA_ASSISTANT_CONFIG || {});
+
+  /* Comptes Support (ordre de Steve, 8 déc. 2026) : un compte Support
+     par application sur XchanGe, boîte 100 % auto-gérée par OMEGA AI.
+     @FameSoftwareSupport est le modèle ; les 7 applications ont le
+     leur. Le widget de chaque application porte le nom de son Support. */
+  var SUPPORT_HANDLES = {
+    "famesoftware": "@FameSoftwareSupport",
+    "xchange": "@XchanGeSupport",
+    "relay": "@RelaySupport",
+    "omega-ai": "@OmegaAISupport",
+    "marketpulse": "@MarketPulseSupport",
+    "business-ultimum": "@BusinessUltimumSupport",
+    "bunkers-os-zeta": "@BunkersOSZetaSupport",
+    "wb1": "@WB1Support"
+  };
+  var SUPPORT_HANDLE = SUPPORT_HANDLES[cfg.app] || "@FameSoftwareSupport";
+  var VERSION = "1.0.4";
   var lang = (document.documentElement.lang || navigator.language || "fr").slice(0, 2) === "en" ? "en" : "fr";
 
   var T = {
     fr: {
-      title: "OMEGA AI — Assistant",
-      subtitle: "Service client & soutien technique",
-      greet: "Bonjour ! Je suis OMEGA AI, ton assistant dans " + cfg.appName + ". Pose-moi ta question : je t'aide à utiliser l'application, je réponds à tes questions et je t'aide à résoudre les problèmes techniques.",
+      title: "OMEGA AI — Support " + cfg.appName,
+      subtitle: "Boîte 100 % gérée par OMEGA AI — " + SUPPORT_HANDLE,
+      greet: "Bonjour ! Je suis OMEGA AI, ton assistant dans " + cfg.appName + ". Cette boîte Support (" + SUPPORT_HANDLE + " sur XchanGe) est 100 % gérée par moi : je réponds automatiquement, je suis ta demande, et je transmets à un humain (Kit2, puis Steve) si je ne peux pas aider. Pose-moi ta question.",
       placeholder: "Écris ta question à OMEGA AI…",
       send: "Envoyer",
       thinking: "OMEGA AI réfléchit…",
@@ -94,9 +120,9 @@
       human: "Un humain va prendre le relais."
     },
     en: {
-      title: "OMEGA AI — Assistant",
-      subtitle: "Customer service & technical support",
-      greet: "Hello! I'm OMEGA AI, your assistant in " + cfg.appName + ". Ask me anything: I'll help you use the app, answer your questions and fix technical issues.",
+      title: "OMEGA AI — Support " + cfg.appName,
+      subtitle: "Inbox 100% managed by OMEGA AI — " + SUPPORT_HANDLE,
+      greet: "Hello! I'm OMEGA AI, your assistant in " + cfg.appName + ". This Support inbox (" + SUPPORT_HANDLE + " on XchanGe) is 100% managed by me: I answer automatically, track your request, and pass it to a human (Kit2, then Steve) if I cannot help. Ask me anything.",
       placeholder: "Write your question to OMEGA AI…",
       send: "Send",
       thinking: "OMEGA AI is thinking…",
@@ -363,8 +389,9 @@
 
   /* API publique : les applications peuvent auto-gérer via OMEGA AI. */
   window.OmegaAssistant = {
-    version: "1.0.3",
+    version: VERSION,
     app: cfg.app,
+    supportHandle: SUPPORT_HANDLE,
     open: function () { panel.hidden = false; if (!body.children.length) greet(); },
     ask: function (question) {
       panel.hidden = false;
