@@ -51,6 +51,8 @@
  * applis affiche aussi « Indisponible pour le moment ».
  * FR + EN : data-fr/data-en dans le HTML, t() ici pour les textes
  * générés en JavaScript (même mécanisme que marketpulse-code.js).
+ * Pied daté + barre bleue (carte de référence JPG) rendus en bas de
+ * la fiche par ensureCardFooter() (textes fixes, FR/EN via t()).
  */
 (function () {
   'use strict';
@@ -177,6 +179,36 @@
     }
   }
 
+  /* --- Pied daté + barre bleue (carte de référence JPG) ---
+   * Pied : « Plan: Unlimited Free — Activated — December 9, 2026 ».
+   * Barre bleue : « The Fame Corporation • December 9, 2026 » /
+   * « One account • One @ • One code ». Textes fixes d'interface
+   * (date de la carte de référence) ; aucune donnée d'identité —
+   * l'identité vient toujours uniquement de GET /api/account/me/card.
+   * Créé une seule fois, rattaché au bloc fiche (masqué avec lui) ;
+   * le texte est reposé à chaque rendu (changement de langue). */
+  function ensureCardFooter() {
+    if (!block) return;
+    var f = document.getElementById('mp-creator-footer');
+    if (!f) {
+      f = document.createElement('div');
+      f.id = 'mp-creator-footer';
+      f.className = 'mp-creator-footer';
+      f.innerHTML = '<p class="mp-creator-footer-plan" id="mp-creator-footer-plan"></p>'
+        + '<div class="mp-creator-footer-bar" style="background:#1e50c8;color:#ffffff;text-align:center;padding:8px 10px;">'
+        + '<div class="mp-creator-footer-bar-line" id="mp-creator-footer-bar1"></div>'
+        + '<div class="mp-creator-footer-bar-line" id="mp-creator-footer-bar2"></div>'
+        + '</div>';
+      block.appendChild(f);
+    }
+    var plan = document.getElementById('mp-creator-footer-plan');
+    var bar1 = document.getElementById('mp-creator-footer-bar1');
+    var bar2 = document.getElementById('mp-creator-footer-bar2');
+    if (plan) plan.textContent = t('Plan : Illimité gratuit — Activé — 9 décembre 2026', 'Plan: Unlimited Free — Activated — December 9, 2026');
+    if (bar1) bar1.textContent = t('The Fame Corporation • 9 décembre 2026', 'The Fame Corporation • December 9, 2026');
+    if (bar2) bar2.textContent = t('Un compte • Un @ • Un code', 'One account • One @ • One code');
+  }
+
   function showCreator(person) {
     if (!block) return;
     block.hidden = false;
@@ -192,6 +224,7 @@
     if (codeVal) codeVal.textContent = person && typeof person.code === 'string' ? person.code : t('Indisponible pour le moment', 'Unavailable right now');
     if (copyBtn) copyBtn.disabled = !(person && typeof person.code === 'string' && CODE_RE.test(person.code));
     renderApps(person ? person.apps : null);
+    ensureCardFooter();
   }
 
   function showCreatorUnavailable() {
@@ -205,6 +238,7 @@
     if (codeVal) codeVal.textContent = t('Indisponible pour le moment', 'Unavailable right now');
     if (copyBtn) copyBtn.disabled = true;
     renderAppsUnavailable();
+    ensureCardFooter();
   }
 
   function hideCreator() {
