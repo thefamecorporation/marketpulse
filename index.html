@@ -396,6 +396,10 @@ window.MP_DEFER_LOGIN = true;
   if (slot && fab && chatPanel) {
     slot.appendChild(fab);
     slot.appendChild(chatPanel);
+    document.addEventListener('fame-pin:login', function () {
+      if (fab.parentNode !== slot) slot.appendChild(fab);
+      if (chatPanel.parentNode !== slot) slot.appendChild(chatPanel);
+    });
     var autoOpened = false;
     var timer = setInterval(function () {
       var locked = document.body.classList.contains('marketpulse-locked') ||
