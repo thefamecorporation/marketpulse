@@ -493,4 +493,24 @@ window.MP_DEFER_LOGIN = true;
   <span class="bunker-badge-line">PROTOCOLE BUNKER v4 | ENCRYPTION: AES-512-QUANTUM</span>
   <span class="bunker-badge-sub">Moteur: ML-KEM-1024 + ML-DSA-87 + AES-256-GCM + PBKDF2</span>
 </a>
+<!-- Empreinte (WebAuthn) — Steve 2026-12-11, modele OMEGA AI. Section technique masquee : l'option Empreinte de la boite de connexion V5 declenche FameWebAuthn.login(). -->
+<style>#fame-webauthn{background:#000000;color:#ffffff;display:none!important;}#fame-webauthn input{background:#000000;color:#ffffff;border:1px solid #ffffff;}#fame-webauthn button{background:#000000;color:#ffffff;border:1px solid #ffffff;font-family:inherit;}</style>
+<section class="fame-wa" id="fame-webauthn" hidden aria-label="Connexion par empreinte digitale">
+<h2 class="fame-wa-title">Connexion par empreinte digitale</h2>
+<p class="fame-wa-lede">Sur cet appareil, utilisez votre empreinte digitale pour vous connecter : elle ne quitte jamais votre appareil et aucune donnee biometrique n'est conservee ni transmise. Le login actuel reste disponible.</p>
+<label class="fame-wa-label" for="fame-wa-account">Numero de compte</label>
+<input class="fame-wa-input" id="fame-wa-account" type="text" autocomplete="off" placeholder="Numero de compte">
+<div class="fame-wa-actions">
+<button class="fame-wa-btn fame-wa-btn-primary" type="button" id="fame-wa-login">Se connecter par empreinte</button>
+<button class="fame-wa-btn" type="button" id="fame-wa-logout" hidden>Fermer la session par empreinte</button>
+</div>
+<div class="fame-wa-register" id="fame-wa-register-block" hidden>
+<label class="fame-wa-label" for="fame-wa-device-name">Nom de cet appareil</label>
+<input class="fame-wa-input" id="fame-wa-device-name" type="text" autocomplete="off" placeholder="Par exemple : iPhone de Steve">
+<button class="fame-wa-btn" type="button" id="fame-wa-register">Inscrire cette empreinte</button>
+<p class="fame-wa-note">L'inscription associe l'empreinte de cet appareil a votre compte deja connecte.</p>
+</div>
+<p class="fame-wa-status" id="fame-wa-status" role="status" aria-live="polite"></p>
+</section>
+<script src="assets/fame-webauthn.js" defer></script><script>document.addEventListener("DOMContentLoaded",function(){window.FameWebAuthn&&FameWebAuthn.init({app:"marketpulse",manageCredentials:false})});</script>
 </body></html>
