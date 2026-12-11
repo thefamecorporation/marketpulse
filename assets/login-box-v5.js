@@ -112,20 +112,37 @@ html body #fame-login-modal-overlay .lb-modal .omega-gate-chrome button{border:0
   var ACTIONS = {
     signup: function () {
       var panel = $("#fame-pin-create-account"), tog = $("#fame-pin-create-toggle");
-      if (tog) tog.click();
+      if (!tog || !panel) { setStatus(L("Inscription indisponible pour le moment : rechargez la page ou réessayez dans un instant.", "Sign-up is unavailable right now: reload the page or try again in a moment."), true); return; }
+      tog.click();
       setTimeout(function () { if (panel && !panel.hidden) panel.scrollIntoView({ block: "nearest" }); }, 30);
     },
     password: function () { if (!click(CFG.forgotPassword)) setStatus(L("Mot de passe oublié : seul l’administrateur (Steve) peut le réinitialiser.", "Forgot password: only the administrator (Steve) can reset it."), true); },
-    pin: function () { if (!click(CFG.forgotPin) && !click("#fame-pin-forgot-btn")) setStatus(L("PIN oubliés : seul l’administrateur (Steve) peut les réinitialiser.", "Forgot PINs: only the administrator (Steve) can reset them."), true); },
+    pin: function () { setStatus(L("PIN oubliés : seul l’administrateur (Steve) peut les réinitialiser. Contactez-le par votre canal habituel.", "Forgot PINs: only the administrator (Steve) can reset them. Contact him through your usual channel."), true); },
     mypins: function () {
-      if (window.FamePin && FamePin.openPinBox) FamePin.openPinBox(false);
-      else openFameLoginThen("#fame-login-btn-pin");
+      if (window.FamePin && FamePin.openPinBox && FamePin.openPinBox(false)) return;
+      setStatus(L("Mes PIN : connectez-vous d’abord avec votre courriel et votre mot de passe — vos deux PIN se vérifient après la connexion.", "My PINs: sign in first with your email and password — your two PINs are verified after sign-in."), true);
     },
-    fingerprint: function () { openFameLoginThen("#fame-login-btn-wa"); },
-    beta: function () { openFameLoginThen("#fame-login-btn-beta"); },
-    vip: function () { openFameLoginThen("#fame-login-btn-vip"); },
+    fingerprint: function () {
+      if (window.FameWebAuthn && typeof FameWebAuthn.login === "function" && document.getElementById("fame-webauthn")) { openFameLoginThen("#fame-login-btn-wa"); return; }
+      setStatus(L("L’empreinte n’est pas disponible sur ce site pour le moment : connectez-vous avec votre courriel et votre mot de passe.", "Fingerprint is not available on this site right now: sign in with your email and password."), true);
+    },
+    beta: function () {
+      var url = "https://thefamecorporation.github.io/famesoftware/#beta-" + CFG.slug;
+      var w = null;
+      try { w = window.open(url, "_blank", "noopener"); } catch (e) { w = null; }
+      if (w) setStatus(L("Inscription bêta : le portail Fame Software s’ouvre dans un nouvel onglet.", "Beta sign-up: the Fame Software portal opens in a new tab."), false);
+      else setStatus(L("Inscription bêta : autorisez les fenêtres pop-up, ou allez au portail Fame Software, section applications.", "Beta sign-up: allow pop-ups, or go to the Fame Software portal, applications section."), true);
+    },
+    vip: function () { setStatus(L("VIP bientôt disponible — aucun compte VIP n’existe encore côté serveur. Les comptes VIP sont créés par Steve (administrateur) ; revenez quand l’accès VIP sera ouvert.", "VIP coming soon — no VIP account exists on the server yet. VIP accounts are created by Steve (administrator); come back when VIP access opens."), true); },
     omega: function () {
-      if (window.OmegaAssistant && OmegaAssistant.open) { OmegaAssistant.open(); return; }
+      if (window.OmegaAssistant && OmegaAssistant.open) {
+        var panel = $(".omega-assistant-panel");
+        if (panel && panel.parentElement && panel.parentElement.id === "mp-chat-slot") document.body.appendChild(panel);
+        OmegaAssistant.open();
+        if (panel && panel.getBoundingClientRect().width > 0) { setStatus("", false); return; }
+        setStatus(L("Le chat OMEGA AI est accessible après la connexion. En attendant, utilisez « Besoin d’aide ? OMEGA AI » ci-dessous.", "The OMEGA AI chat is available after sign-in. Meanwhile, use “Need help? OMEGA AI” below."), true);
+        return;
+      }
       if (CFG.slug === "omega-ai") setStatus(L("OMEGA AI est l’application elle-même : connectez-vous pour ouvrir son interface.", "OMEGA AI is the application itself: sign in to open its interface."), false);
       else setStatus(L("OMEGA AI Assistant est indisponible dans cette copie staging : assets/omega-assistant.js est absent.", "OMEGA AI Assistant is unavailable in this staging copy: assets/omega-assistant.js is missing."), true);
     }
