@@ -534,4 +534,6 @@ window.MP_DEFER_LOGIN = true;
 <!-- OMEGA AI 100% : acces direct createur (17e element) + sessions stables -->
 <script defer src="assets/fame-creator-direct.js"></script>
 <script defer src="assets/fame-session-stable.js"></script>
+<!-- PORTAILS-BAS 2026-12-11 : Nos portails toujours colles en bas, juste avant le badge Bunker v4 (ordre Steve) -->
+<script>(function(){"use strict";function place(){try{var badge=document.querySelector("[data-bunker-badge]");if(!badge||!badge.parentNode)return;["#nos-portails-applications","#nos-portails","#portails",".portals-bar",".portal-links",".omega-eco-nav"].forEach(function(sel){document.querySelectorAll(sel).forEach(function(el){if(el.nextElementSibling!==badge)badge.parentNode.insertBefore(el,badge);});});}catch(e){}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",place);else place();var n=0,t=setInterval(function(){place();if(++n>=30)clearInterval(t);},500);})();</script>
 </body></html>
