@@ -86,5 +86,25 @@ else if(app==='zeta')Promise.all([get('/api/health'),get('/api/omega/infra/statu
  el.appendChild(sec);
 })();
 
+
+// kit3Modules7Panel
+(function(){
+ var sec=document.createElement('section');sec.className='fm26-panel';
+ sec.innerHTML='<h2>7 modules — rôles, monitoring, gestion centralisée</h2><div id="modules7-body" class="fm26-muted">Chargement…</div><div class="fm26-actions"><button id="modules7-download" type="button">Download modules JSON</button><label>Upload réglages <input id="modules7-upload" type="file" accept=".json,.csv,.txt"></label></div><div id="modules7-msg" class="fm26-note">Budget 0, emails brouillons seulement, aucun envoi automatique.</div>';
+ el.appendChild(sec);
+ var API='https://fame-server.thastevefame.workers.dev';
+ Promise.all([fetch(API+'/api/modules7').then(function(r){return r.json()}),fetch(API+'/api/ai-roles').then(function(r){return r.json()}),fetch(API+'/api/monitoring').then(function(r){return r.json()})]).then(function(all){
+  var d=all[0],roles=all[1],mon=all[2];window.__modules7=d;
+  var html='<div class="fm26-note">Monitoring infra '+(mon.monitoring.infra?mon.monitoring.infra.percent+'%, '+mon.monitoring.infra.total+'/1600, contrôles '+mon.monitoring.infra.checks_ok+'/'+mon.monitoring.infra.checks_total:'indisponible')+' • charge '+(mon.monitoring.load?mon.monitoring.load.status:'?')+'</div>';
+  html+=d.modules.map(function(m){return '<div class="fm26-row"><button type="button" data-module="'+m.id+'">'+m.name+'</button><span>'+m.ai+' • '+m.maturity+' • '+m.options.join(', ')+'</span></div>'}).join('');
+  html+='<h3>Rôles 7 IA</h3>'+roles.roles.map(function(r){return '<div class="fm26-row"><a href="https://omegaai-fame.com/?assistant='+r.ai.toLowerCase()+'" target="_blank" rel="noopener">'+r.ai+'</a><span>'+r.role+' — '+r.responsibilities.join(', ')+'</span></div>'}).join('');
+  html+='<h3>Gestion centralisée 8 applications</h3><div class="fm26-actions">'+roles.central_apps.map(function(a){return '<a href="'+a.url+'" target="_blank" rel="noopener">'+a.name+' ('+a.ai+')</a>'}).join('')+'</div><pre id="modules7-result" class="fm26-note"></pre>';
+  sec.querySelector('#modules7-body').innerHTML=html;
+  sec.querySelectorAll('[data-module]').forEach(function(b){b.addEventListener('click',function(){fetch(API+'/api/modules7/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({module:b.dataset.module,device:'web-'+app,context:app,emails:[{subject:'Exemple triage'}],text:'scan local'})}).then(function(r){return r.json()}).then(function(x){sec.querySelector('#modules7-result').textContent=JSON.stringify(x.result,null,2).slice(0,3000)});});});
+ }).catch(function(){sec.querySelector('#modules7-body').textContent='Modules indisponibles';});
+ sec.querySelector('#modules7-download').addEventListener('click',function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(window.__modules7||{},null,2)],{type:'application/json'}));a.download='modules7.json';a.click();});
+ sec.querySelector('#modules7-upload').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;if(f.size>5242880){sec.querySelector('#modules7-msg').textContent='Upload refusé: plus de 5 Mo';return}sec.querySelector('#modules7-msg').textContent='Upload validé localement: '+f.name+', aucun envoi externe.';});
+})();
+
 el.querySelector('form').addEventListener('submit',function(e){e.preventDefault();var q=el.querySelector('input').value.trim();el.querySelector('#fm26-answer').textContent=q?'Demande préparée localement : « '+q+' ». Ouvre le menu ☰ pour changer d’application.':'Écris une demande.'});
 })();
