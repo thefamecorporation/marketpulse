@@ -75,5 +75,16 @@ else if(app==='wb1'||app==='famesoftware')get('/api/omega/commerce').then(functi
  ?[['Solde','— session PayPal requise'],['Commandes PayPal',d.counts.paypal_orders],['Abonnements',d.counts.subscriptions],['Revenu prouvé',d.first_revenue_proven_usd+' $'],['Facturation',d.billing_connected?'Connectée':'Non connectée']]
  :[['Applications','7 + OMEGA'],['Prix Bunker','Approuvés, vente autorisée'],['Commandes PayPal',d.counts.paypal_orders],['Revenu prouvé',d.first_revenue_proven_usd+' $'],['Facturation',d.billing_connected?'Connectée':'Non connectée']])}).catch(function(){rows([['Données','Indisponibles']])});
 else if(app==='zeta')Promise.all([get('/api/health'),get('/api/omega/infra/status')]).then(function(d){rows([['Connexion HTTPS','Active'],['Serveur','v'+d[0].version+' • '+d[0].status],['Infra écosystème',d[1].pct+' % • '+d[1].total+'/1600'],['Contrôles',d[1].snapshot.checks_ok+'/'+d[1].snapshot.checks_run],['VPN','Non revendiqué']])}).catch(function(){rows([['Zeta','État indisponible']])});
+
+// kit3SevenAiRoles
+(function(){
+ var sec=document.createElement('section');sec.className='fm26-panel';
+ sec.innerHTML='<h2>Assistant 7 IA — rôles écosystème</h2><div class="fm26-actions">'
+ +[['OMEGA','orchestration, mémoire, gouvernance, symbiose, approbations'],['Alpha','recherche, publicité, marketing, sciences, technologies'],['Beta','images, vidéos, design, photographie, animation'],['Gamma','voix, audio, mastering, DJ, acoustique'],['Delta','marchés, mathématiques, administration, comptabilité, finance'],['Epsilon','tests, programmation, cybersécurité, données, qualité'],['Zeta','navigateurs, langues, écriture, plans, arts']]
+ .map(function(a){return '<a href="https://omegaai-fame.com/?assistant='+a[0].toLowerCase()+'" target="_blank" rel="noopener" title="'+a[1]+'">'+a[0]+' — '+a[1]+'</a>'}).join('')
+ +'</div><div class="fm26-note">Budget 0, aucun envoi automatique, interface OMEGA inchangée. Options de cette application hyperliées dans le panneau options.</div>';
+ el.appendChild(sec);
+})();
+
 el.querySelector('form').addEventListener('submit',function(e){e.preventDefault();var q=el.querySelector('input').value.trim();el.querySelector('#fm26-answer').textContent=q?'Demande préparée localement : « '+q+' ». Ouvre le menu ☰ pour changer d’application.':'Écris une demande.'});
 })();
